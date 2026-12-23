@@ -13,6 +13,7 @@
     "dev:mobile": "cd apps/mobile && flutter run",
     "build:web": "npm run build --prefix apps/web",
     "db:setup": "npm run db:setup --prefix apps/api",
+    "db:seed": "npm run db:seed --prefix apps/api",
     "setup:mobile": "cd apps/mobile && flutter pub get"
   },
   "devDependencies": {

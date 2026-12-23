@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS companies (
     contact_email VARCHAR(100),
     contact_phone VARCHAR(20),
     website VARCHAR(255),
-    logo_url VARCHAR(255),
+    logo_url LONGTEXT, -- URL or Base64 image
     status ENUM('active', 'inactive', 'suspended') DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -83,8 +83,10 @@ CREATE TABLE IF NOT EXISTS employees (
     contractor_id INT NULL,
     joining_date DATE,
     qualification VARCHAR(255) DEFAULT NULL,
+    reporting_manager_id INT NULL,
+    work_location VARCHAR(100) DEFAULT 'Remote',
     employment_type ENUM('full-time', 'contract', 'intern', 'part-time') DEFAULT 'full-time',
-    status ENUM('active', 'resigned', 'terminated', 'on-leave') DEFAULT 'active',
+    status ENUM('active', 'resigned', 'terminated', 'on-leave', 'inactive') DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (company_id) REFERENCES companies(id),
     FOREIGN KEY (department_id) REFERENCES departments(id),
@@ -104,6 +106,19 @@ CREATE TABLE IF NOT EXISTS employee_profiles (
     profile_picture_url VARCHAR(255),
     current_address TEXT,
     permanent_address TEXT,
+    nationality VARCHAR(100),
+    city VARCHAR(100),
+    state VARCHAR(100),
+    zip_code VARCHAR(20),
+    country VARCHAR(100),
+    emergency_contact_name VARCHAR(255),
+    emergency_contact_relation VARCHAR(50),
+    emergency_contact_phone VARCHAR(20),
+    emergency_contact_email VARCHAR(100),
+    secondary_contact_name VARCHAR(255),
+    secondary_contact_relation VARCHAR(50),
+    secondary_contact_phone VARCHAR(20),
+    secondary_contact_email VARCHAR(100),
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
 );
 
@@ -125,6 +140,10 @@ CREATE TABLE IF NOT EXISTS employee_bank_details (
     ifsc_code VARCHAR(20),
     branch_name VARCHAR(100),
     account_holder_name VARCHAR(255),
+    routing_number VARCHAR(50),
+    pan_number VARCHAR(20),
+    payment_method VARCHAR(50) DEFAULT 'Direct Deposit',
+    tax_status VARCHAR(50) DEFAULT 'Single',
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
 );
 
@@ -174,6 +193,8 @@ CREATE TABLE IF NOT EXISTS attendance (
     check_out_location TEXT,
     check_in_lat DECIMAL(10, 8),
     check_in_lng DECIMAL(11, 8),
+    check_out_lat DECIMAL(10, 8),
+    check_out_lng DECIMAL(11, 8),
     status ENUM('present', 'absent', 'late', 'half-day', 'holiday', 'on-leave') DEFAULT 'present',
     work_hours DECIMAL(5, 2) DEFAULT 0.00,
     overtime_hours DECIMAL(5, 2) DEFAULT 0.00,
@@ -262,9 +283,21 @@ CREATE TABLE IF NOT EXISTS salary_structures (
     employee_id INT NOT NULL UNIQUE,
     basic_salary DECIMAL(15, 2) NOT NULL,
     overtime_rate_per_hour DECIMAL(10, 2) DEFAULT 0.00,
-    salary_type ENUM('monthly', 'weekly', 'daily') DEFAULT 'monthly',
+    salary_type ENUM('monthly', 'weekly', 'daily', 'hourly') DEFAULT 'monthly',
     currency VARCHAR(10) DEFAULT 'INR',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS salary_components (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    type ENUM('earning', 'deduction') NOT NULL,
+    amount DECIMAL(15, 2) NOT NULL,
+    is_fixed BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
 );
 
@@ -353,7 +386,19 @@ CREATE TABLE IF NOT EXISTS work_calendars (
 
 CREATE TABLE IF NOT EXISTS roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    role_name VARCHAR(50) UNIQUE NOT NULL -- super_admin, company_admin, hr, manager, employee
+    role_name VARCHAR(50) UNIQUE NOT NULL, -- super_admin, company_admin, hr, manager, employee
+    parent_role_id INT NULL
+);
+
+CREATE TABLE IF NOT EXISTS role_permissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    role_id INT NOT NULL,
+    screen_name VARCHAR(100) NOT NULL,
+    can_view BOOLEAN DEFAULT TRUE,
+    can_create BOOLEAN DEFAULT TRUE,
+    can_update BOOLEAN DEFAULT TRUE,
+    can_delete BOOLEAN DEFAULT TRUE,
+    UNIQUE KEY idx_role_screen (role_id, screen_name)
 );
 
 CREATE TABLE IF NOT EXISTS permissions (
@@ -369,6 +414,7 @@ CREATE TABLE IF NOT EXISTS users (
     role_id INT NOT NULL,
     status ENUM('active', 'inactive') DEFAULT 'active',
     last_login TIMESTAMP NULL,
+    must_change_password BOOLEAN DEFAULT TRUE,
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
@@ -463,4 +509,14 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 -- 9. SEED INITIAL ROLES
 -- ==========================================
 
-INSERT INTO roles (role_name) VALUES ('super_admin'), ('company_admin'), ('hr'), ('manager'), ('employee');
+-- Only on an empty table, so re-running setup never brings back renamed or deleted roles
+INSERT INTO roles (role_name)
+SELECT role_name FROM (
+    SELECT 1 AS n, 'super_admin' AS role_name
+    UNION ALL SELECT 2, 'company_admin'
+    UNION ALL SELECT 3, 'hr'
+    UNION ALL SELECT 4, 'manager'
+    UNION ALL SELECT 5, 'employee'
+) AS defaults
+WHERE NOT EXISTS (SELECT 1 FROM (SELECT id FROM roles) AS existing)
+ORDER BY n;
