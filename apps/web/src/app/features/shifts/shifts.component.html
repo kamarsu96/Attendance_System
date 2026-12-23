@@ -1,0 +1,187 @@
+<div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <div>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Shift Management</h1>
+        <p class="text-slate-500 mt-1">Manage employee rosters and scheduling across departments.</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <button (click)="openAssignShiftModal()"
+            class="flex items-center gap-2 rounded-lg h-11 px-6 bg-white border border-primary/20 text-primary text-sm font-bold shadow-sm hover:bg-primary/5 transition-all">
+            <span class="material-symbols-outlined">assignment_ind</span>
+            <span>Assign Shift</span>
+        </button>
+        <button (click)="openCreateShiftModal()"
+            class="flex items-center gap-2 rounded-lg h-11 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Create New Shift</span>
+        </button>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div *ngFor="let stat of stats" class="bg-white p-6 rounded-xl border border-primary/10 shadow-sm">
+        <div class="flex justify-between items-start mb-2">
+            <p class="text-slate-500 text-sm font-medium uppercase tracking-wider">{{stat.label}}</p>
+            <span class="material-symbols-outlined"
+                [ngClass]="{
+                    'text-primary': stat.color === 'primary',
+                    'text-amber-500': stat.color === 'amber',
+                    'text-orange-500': stat.color === 'orange',
+                    'text-indigo-500': stat.color === 'indigo'
+                }">{{stat.icon}}</span>
+        </div>
+        <p class="text-3xl font-bold text-slate-900">{{stat.value}}</p>
+        <p *ngIf="stat.trend" class="text-xs text-green-600 font-medium mt-2 flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">trending_up</span> {{stat.trend}} from last week
+        </p>
+        <p *ngIf="stat.subtext" class="text-xs text-slate-400 mt-2">{{stat.subtext}}</p>
+    </div>
+</div>
+
+<!-- Filters and Actions -->
+<div class="bg-white p-4 rounded-xl border border-primary/10 shadow-sm mb-6 flex flex-wrap gap-4 items-center justify-between">
+    <div class="flex flex-1 min-w-[300px] items-center bg-slate-100 rounded-lg px-4 py-2 border border-transparent focus-within:border-primary/30 transition-all">
+        <span class="material-symbols-outlined text-slate-400">search</span>
+        <input [(ngModel)]="searchTerm" (input)="applyFilter()"
+            class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400 text-slate-900 outline-none"
+            placeholder="Search employees, IDs, or departments..." type="text" />
+    </div>
+    <div class="flex items-center gap-3">
+        <div class="flex bg-slate-100 p-1 rounded-lg">
+            <button (click)="viewMode = 'list'"
+                class="px-4 py-1.5 rounded-md text-sm font-bold transition-all flex items-center gap-2"
+                [ngClass]="viewMode === 'list' ? 'bg-white text-primary shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+                <span class="material-symbols-outlined text-[18px]">list</span>
+                List View
+            </button>
+            <button (click)="viewMode = 'calendar'"
+                class="px-4 py-1.5 rounded-md text-sm font-bold transition-all flex items-center gap-2"
+                [ngClass]="viewMode === 'calendar' ? 'bg-white text-primary shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+                <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                Calendar
+            </button>
+        </div>
+        <div class="h-6 w-px bg-slate-200"></div>
+        <button (click)="showFilters = !showFilters" 
+            class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+            [ngClass]="showFilters ? 'bg-primary text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
+            <span class="material-symbols-outlined text-[18px]">filter_list</span>
+            Filters
+        </button>
+        <button (click)="exportToCSV()" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 text-sm font-medium text-slate-700 hover:bg-slate-200 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export
+        </button>
+    </div>
+</div>
+
+<!-- Expanded Filters -->
+<div *ngIf="showFilters" class="bg-white p-4 rounded-xl border border-primary/10 shadow-sm mb-6 grid grid-cols-1 md:grid-cols-3 gap-4 animate-fade-in">
+    <div>
+        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block">Department</label>
+        <select [(ngModel)]="selectedDept" (change)="applyFilter()"
+            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold outline-none focus:border-primary/30 transition-all">
+            <option value="All Departments">All Departments</option>
+            <option *ngFor="let d of departments" [value]="d.department_name">{{d.department_name}}</option>
+        </select>
+    </div>
+    <div>
+        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block">Shift Type</label>
+        <select [(ngModel)]="selectedType" (change)="applyFilter()"
+            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold outline-none focus:border-primary/30 transition-all">
+            <option value="All Types">All Types</option>
+            <option *ngFor="let t of uniqueTypes" [value]="t">{{t}}</option>
+        </select>
+    </div>
+    <div>
+        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block">Status</label>
+        <select [(ngModel)]="selectedStatus" (change)="applyFilter()"
+            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold outline-none focus:border-primary/30 transition-all">
+            <option value="All Statuses">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Unassigned">Unassigned</option>
+        </select>
+    </div>
+</div>
+
+<!-- Calendar View Placeholder -->
+<div *ngIf="viewMode === 'calendar'" class="bg-white p-20 rounded-xl border border-primary/10 shadow-sm text-center animate-fade-in">
+    <span class="material-symbols-outlined text-6xl text-slate-200 mb-4">calendar_month</span>
+    <h3 class="text-xl font-bold text-slate-800">Calendar View Coming Soon</h3>
+    <p class="text-slate-500 max-w-md mx-auto mt-2">We're building a comprehensive visual roster to help you manage shifts more effectively.</p>
+</div>
+
+<!-- Table Section -->
+<div *ngIf="viewMode === 'list'" class="bg-white rounded-xl border border-primary/10 shadow-sm overflow-hidden animate-fade-in">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50 border-b border-primary/10">
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Employee ID</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Employee Name</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Department</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Assigned Shift</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Timing</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-primary/5">
+                <tr *ngFor="let shift of paginatedRecords" class="hover:bg-primary/5 transition-colors">
+                    <td class="px-6 py-4 text-sm font-medium text-primary">{{shift.id}}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="size-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary text-[10px]">
+                                {{shift.initials || '??'}}
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">{{shift.name}}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-600">{{shift.dept}}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold"
+                            [ngClass]="{
+                                'bg-amber-100 text-amber-700': shift.type === 'Morning' || shift.type.includes('Morning'),
+                                'bg-orange-100 text-orange-700': shift.type === 'Evening' || shift.type.includes('Evening'),
+                                'bg-indigo-100 text-indigo-700': shift.type === 'Night' || shift.type.includes('Night'),
+                                'bg-slate-100 text-slate-500': shift.type === 'Not Assigned'
+                            }">{{shift.type}}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-600">{{shift.timing}}</td>
+                    <td class="px-6 py-4">
+                        <span class="flex items-center gap-1.5 text-xs font-bold"
+                            [ngClass]="shift.status === 'Active' ? 'text-green-600' : 'text-slate-400'">
+                            <span class="size-1.5 rounded-full"
+                                [ngClass]="shift.status === 'Active' ? 'bg-green-600' : 'bg-slate-400'"></span>
+                            {{shift.status}}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- Pagination -->
+    <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-primary/10">
+        <p class="text-sm font-medium text-slate-500">
+            Showing <span class="font-bold text-slate-800">{{ totalRecords ? (currentPage - 1) * pageSize + 1 : 0 }}</span> to 
+            <span class="font-bold text-slate-800">{{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }}</span> of 
+            <span class="font-bold text-slate-800">{{totalRecords}}</span> shifts
+        </p>
+        <div class="flex gap-2">
+            <button (click)="setPage(currentPage - 1)" [disabled]="currentPage === 1"
+                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-400 hover:text-primary transition-colors disabled:opacity-50">
+                <span class="material-symbols-outlined text-lg">chevron_left</span>
+            </button>
+            
+            <button *ngFor="let p of getPages()" (click)="setPage(p)"
+                class="size-8 rounded transition-all text-sm font-bold"
+                [ngClass]="p === currentPage ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'border border-primary/10 bg-white text-slate-600 hover:bg-primary/5'">
+                {{p}}
+            </button>
+
+            <button (click)="setPage(currentPage + 1)" [disabled]="currentPage === totalPages"
+                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-400 hover:text-primary transition-colors disabled:opacity-50">
+                <span class="material-symbols-outlined text-lg">chevron_right</span>
+            </button>
+        </div>
+    </div>
+</div>

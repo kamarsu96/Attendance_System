@@ -1,0 +1,234 @@
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+    <div>
+        <h2 class="text-3xl font-black text-slate-900 tracking-tight">Monthly Payroll</h2>
+        <div class="flex items-center gap-2 mt-1">
+            <span class="size-2 rounded-full bg-green-500"></span>
+            <p class="text-slate-500 font-medium text-sm">{{months[currentMonth-1].name}} {{currentYear}} • Live Cycle</p>
+        </div>
+    </div>
+    <div class="flex gap-3">
+        <div class="flex bg-white border border-slate-200 rounded-lg p-1 shadow-sm">
+            <select [(ngModel)]="currentMonth" (change)="loadPayrollData()" class="bg-transparent border-none text-xs font-bold text-slate-600 focus:ring-0 cursor-pointer pr-8">
+                <option *ngFor="let m of months" [value]="m.id">{{m.name}}</option>
+            </select>
+            <div class="w-px h-4 bg-slate-200 self-center"></div>
+            <select [(ngModel)]="currentYear" (change)="loadPayrollData()" class="bg-transparent border-none text-xs font-bold text-slate-600 focus:ring-0 cursor-pointer pr-8">
+                <option *ngFor="let y of years" [value]="y">{{y}}</option>
+            </select>
+        </div>
+        <button (click)="runPayroll()"
+            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95">
+            <span class="material-symbols-outlined text-lg">play_arrow</span>
+            Run Payroll
+        </button>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div *ngFor="let stat of summaryStats" class="bg-white p-6 rounded-2xl border border-primary/5 shadow-sm relative overflow-hidden group hover:border-primary/20 transition-all">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                [ngClass]="{
+                    'bg-blue-50 text-blue-600': stat.color === 'blue',
+                    'bg-purple-50 text-purple-600': stat.color === 'purple',
+                    'bg-amber-50 text-amber-600': stat.color === 'amber',
+                    'bg-emerald-50 text-emerald-600': stat.color === 'emerald'
+                }">
+                <span class="material-symbols-outlined text-2xl">{{stat.icon}}</span>
+            </div>
+            <span *ngIf="stat.trend" class="text-[10px] font-black tracking-tighter text-green-600 bg-green-50 px-2 py-1 rounded-full uppercase">{{stat.trend}}</span>
+        </div>
+        <p class="text-[11px] font-black uppercase tracking-widest text-slate-400">{{stat.label}}</p>
+        <p class="text-2xl font-black mt-1 text-slate-900">
+            {{stat.value}}<span *ngIf="stat.total" class="text-xs font-bold text-slate-300 ml-1"> / {{stat.total}}</span>
+        </p>
+        <div *ngIf="stat.progress !== undefined" class="w-full bg-slate-50 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-purple-500 h-full transition-all duration-1000" [style.width.%]="stat.progress"></div>
+        </div>
+        <p *ngIf="stat.subtext" class="text-[10px] text-amber-600 mt-2 font-bold uppercase tracking-wider">{{stat.subtext}}</p>
+    </div>
+</div>
+
+<!-- Payroll Table -->
+<div class="bg-white rounded-2xl border border-primary/5 shadow-sm overflow-hidden mb-8">
+    <div class="p-6 border-b border-slate-50 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+            <h3 class="font-black text-slate-800 text-lg tracking-tight">Employee Breakdown</h3>
+            <p class="text-xs text-slate-400 font-medium">Individual computation based on attendance & base pay</p>
+        </div>
+        <div class="flex items-center bg-slate-50 rounded-xl px-4 py-2 border border-transparent focus-within:border-primary/20 transition-all w-full sm:w-64">
+            <span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+            <input [(ngModel)]="searchTerm" (input)="applyFilter()"
+                class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400 text-slate-900 outline-none ml-2"
+                placeholder="Search employees..." type="text" />
+        </div>
+    </div>
+    
+    <div *ngIf="loading" class="p-20 text-center">
+        <div class="inline-block animate-spin size-8 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
+        <p class="text-slate-500 font-bold">Computing Payroll Data...</p>
+    </div>
+
+    <div *ngIf="!loading && filteredRecords.length === 0" class="p-20 text-center">
+        <span class="material-symbols-outlined text-6xl text-slate-100 mb-4">payments</span>
+        <h3 class="text-xl font-bold text-slate-800">No Records Found</h3>
+        <p class="text-slate-400 mt-1">Ensure salary structures are defined for employees.</p>
+    </div>
+
+    <div *ngIf="!loading && filteredRecords.length > 0" class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50/50 text-slate-400 uppercase text-[10px] font-black tracking-widest border-b border-slate-50">
+                    <th class="px-6 py-4">Employee</th>
+                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4">Salary Basis</th>
+                    <th class="px-6 py-4">Attendance</th>
+                    <th class="px-6 py-4">Overtime</th>
+                    <th class="px-6 py-4">Gross Salary</th>
+                    <th class="px-6 py-4">Net Salary</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50">
+                <tr *ngFor="let record of filteredRecords" class="hover:bg-slate-50/80 transition-colors group" [class.bg-amber-50]="record.needsSetup">
+                    <td class="px-6 py-5 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <div class="size-10 rounded-xl bg-primary/5 flex items-center justify-center font-black text-primary text-xs">
+                                {{record.initials}}
+                            </div>
+                            <div>
+                                <p class="text-sm font-black text-slate-800">{{record.name}}</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{record.role}}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-5 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider"
+                            [ngClass]="{
+                                'bg-green-50 text-green-600': record.status === 'Active',
+                                'bg-amber-50 text-amber-600': record.status === 'On leave' || record.status === 'On Leave',
+                                'bg-slate-50 text-slate-500': record.status === 'Suspended' || record.status === 'Inactive'
+                            }">
+                            {{record.status}}
+                        </span>
+                    </td>
+                    <td class="px-6 py-5 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">
+                                {{record.salaryType === 'monthly' ? 'calendar_month' : record.salaryType === 'daily' ? 'today' : 'schedule'}}
+                            </span>
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-600" [class.text-amber-600]="record.needsSetup">{{record.salaryType}}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-5 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-slate-700">{{record.attendance}}</span>
+                            <span *ngIf="record.absent" class="text-[9px] font-black px-1.5 py-0.5 bg-red-50 rounded text-red-400 uppercase tracking-tighter">{{record.absent}}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-5 text-sm font-bold text-slate-600 whitespace-nowrap">{{record.overtime}}</td>
+                    <td class="px-6 py-5 text-sm font-bold text-slate-900 whitespace-nowrap">{{record.gross}}</td>
+                    <td class="px-6 py-5 text-sm font-black text-primary whitespace-nowrap">{{record.net}}</td>
+                    <td class="px-6 py-5 text-right whitespace-nowrap">
+                        <button (click)="manageSalary(record)" class="text-slate-400 hover:text-primary transition-colors" title="Manage Salary Structure">
+                            <span class="material-symbols-outlined">payments</span>
+                        </button>
+                        <button (click)="viewHistory(record)" class="text-slate-400 hover:text-primary transition-colors ml-2" title="Payslip History">
+                            <span class="material-symbols-outlined">history</span>
+                        </button>
+                        <button (click)="generatePayslip(record)" class="text-slate-400 hover:text-primary transition-colors ml-2" [disabled]="record.needsSetup" [class.opacity-20]="record.needsSetup" title="Generate Payslip">
+                            <span class="material-symbols-outlined">receipt_long</span>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Secondary Info Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+    <!-- Recent Activity -->
+    <div class="bg-white p-8 rounded-3xl border border-primary/5 shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="font-black text-slate-800 text-lg tracking-tight">Cycle Insights</h3>
+            <span class="text-[10px] font-black uppercase tracking-widest text-primary bg-primary/5 px-2 py-1 rounded-full">Live Feed</span>
+        </div>
+        <div class="space-y-6">
+            <div *ngFor="let act of activity" class="flex gap-4 group">
+                <div class="relative">
+                    <div class="size-2 rounded-full mt-2 transition-transform group-hover:scale-150"
+                        [ngClass]="{
+                            'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]': act.type === 'success',
+                            'bg-blue-500': act.type === 'info',
+                            'bg-amber-500': act.type === 'warning'
+                        }"></div>
+                    <div class="absolute top-4 left-1 w-px h-10 bg-slate-100 last:hidden"></div>
+                </div>
+                <div>
+                    <p class="text-sm font-black text-slate-700 leading-tight">{{act.title}}</p>
+                    <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wider">{{act.time}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payroll Timeline -->
+    <div *ngIf="disbursement" class="bg-white p-8 rounded-3xl border border-primary/5 shadow-sm">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h3 class="font-black text-slate-800 text-lg tracking-tight">Next Disbursement</h3>
+                <p class="text-xs text-slate-400 font-medium mt-0.5">Estimated: {{disbursement.date}}</p>
+            </div>
+            <div class="text-right">
+                <span class="text-2xl font-black text-primary tracking-tighter">{{disbursement.daysLeft}}</span>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 -mt-1">Days Left</p>
+            </div>
+        </div>
+
+        <div class="relative px-2 mt-8">
+            <div class="absolute top-1/2 left-0 w-full h-1.5 bg-slate-50 -z-10 -translate-y-1/2 rounded-full overflow-hidden">
+                <div class="h-full bg-primary/10 w-full"></div>
+            </div>
+            
+            <div class="flex items-center justify-between">
+                <div class="flex flex-col items-center gap-3">
+                    <div class="size-9 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-sm font-bold">done</span>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Prep</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="size-9 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-sm font-bold">done</span>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Valid</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="size-9 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center shadow-xl shadow-primary/10 relative">
+                        <div class="size-2 rounded-full bg-primary animate-ping absolute"></div>
+                        <div class="size-2 rounded-full bg-primary"></div>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-primary">Approve</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="size-9 rounded-full bg-slate-50 text-slate-300 flex items-center justify-center border border-slate-100">
+                        <span class="material-symbols-outlined text-sm">payments</span>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Paid</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 p-4 bg-slate-50/50 rounded-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Cycle Progress</span>
+                <span class="text-[10px] font-black text-primary">{{disbursement.progress}}%</span>
+            </div>
+            <div class="w-full bg-white h-2 rounded-full overflow-hidden border border-slate-100">
+                <div class="bg-primary h-full transition-all duration-1000" [style.width.%]="disbursement.progress"></div>
+            </div>
+        </div>
+    </div>
+</div>

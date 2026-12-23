@@ -1,0 +1,21 @@
+{
+  "name": "attendance-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --prefix apps/api",
+    "dev:web": "npm start --prefix apps/web",
+    "dev:mobile": "cd apps/mobile && flutter run",
+    "build:web": "npm run build --prefix apps/web",
+    "db:setup": "npm run db:setup --prefix apps/api",
+    "setup:mobile": "cd apps/mobile && flutter pub get"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

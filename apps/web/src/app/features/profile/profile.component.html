@@ -1,0 +1,205 @@
+<div class="relative min-h-screen pb-24 animate-[fade-in_0.4s_ease-out] bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-8 pt-12">
+    <!-- Profile Header Card -->
+    <div class="bg-white rounded-[40px] shadow-sm border border-slate-100 overflow-hidden relative mb-10">
+      <div class="h-48 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 relative">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+      </div>
+      
+      <div class="px-12 pb-10 flex flex-col md:flex-row items-end gap-8 -mt-20 relative">
+        <div class="relative group">
+          <div class="w-40 h-40 rounded-[32px] bg-white p-1.5 shadow-xl">
+            <div class="w-full h-full rounded-[26px] overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100">
+              <img *ngIf="user.profile_picture_url" [src]="user.profile_picture_url" class="w-full h-full object-cover">
+              <span *ngIf="!user.profile_picture_url" class="material-symbols-outlined text-6xl text-slate-300">person</span>
+            </div>
+          </div>
+          <label for="pfp-upload" class="absolute bottom-2 right-2 w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center cursor-pointer shadow-lg border-2 border-white transition-all hover:scale-110">
+            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            <input id="pfp-upload" type="file" (change)="onFileChange($event)" class="hidden" accept="image/*">
+          </label>
+        </div>
+
+        <div class="flex-1 mb-2">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-widest rounded-lg">Active Employee</span>
+            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-black uppercase tracking-widest rounded-lg">{{ user.employee_id ? '#EMP-' + user.employee_id : 'Internal' }}</span>
+          </div>
+          <h1 class="text-4xl font-black text-slate-900 tracking-tight">{{ user.first_name || user.username }} {{ user.last_name }}</h1>
+          <p class="text-slate-400 font-bold mt-1">{{ user.designation_name || 'Organization Member' }} &bull; {{ user.department_name || 'Unassigned' }}</p>
+        </div>
+
+        <div class="flex gap-3 mb-2">
+          <button (click)="saveProfile()" [disabled]="loading" class="px-8 py-3.5 bg-indigo-600 text-white text-xs font-black uppercase tracking-widest rounded-2xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all disabled:opacity-50">
+            {{ loading ? 'Saving...' : 'Update Profile' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-10">
+      <!-- Main Content -->
+      <div class="col-span-8 space-y-10">
+        <!-- Personal Section -->
+        <section class="bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm relative overflow-hidden">
+          <div class="flex items-center gap-5 mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <span class="material-symbols-outlined">person</span>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 tracking-tight">Personal Information</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Full Name</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.first_name }} {{ user.last_name }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.email || user.username + '@company.com' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Phone Number</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.phone || 'Not Provided' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Highest Qualification</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.qualification || 'Not Specified' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Date of Birth</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.dob || '—' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Gender / Marital Status</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm capitalize">
+                {{ user.gender || '—' }} &bull; {{ user.marital_status || '—' }}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Employment Section -->
+        <section class="bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm relative overflow-hidden">
+          <div class="flex items-center gap-5 mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <span class="material-symbols-outlined">work</span>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 tracking-tight">Employment Details</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Department & Designation</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.designation_name }} ({{ user.department_name }})
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Office Location / Branch</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.branch_name || 'Main Office' }} &bull; {{ user.work_location || 'On-site' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Employment Type</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm capitalize">
+                {{ user.employment_type || 'Full-time' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Joining Date</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.joining_date || '—' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Contractor / Agency</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.contractor_name || 'Direct Employment' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Reporting Manager ID</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.reporting_manager_id ? '#EMP-' + user.reporting_manager_id : 'N/A' }}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banking Section -->
+        <section class="bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm relative overflow-hidden">
+          <div class="flex items-center gap-5 mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <span class="material-symbols-outlined">payments</span>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 tracking-tight">Banking & Payroll</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Bank Name</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.bank_name || 'Not Set' }}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Account Number</label>
+              <div class="px-5 py-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 font-bold text-sm">
+                {{ user.account_number || '•••• •••• ••••' }}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="col-span-4 space-y-10">
+        <!-- Contact Information -->
+        <div class="bg-white rounded-[40px] p-8 border border-slate-100 shadow-sm">
+          <h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 pl-1">Emergency Contact</h3>
+          <div class="p-5 bg-rose-50 rounded-3xl border border-rose-100 mb-4">
+            <p class="text-[10px] font-black text-rose-400 uppercase tracking-widest mb-1">Primary Relation</p>
+            <p class="text-sm font-black text-slate-800">{{ user.emergency_contact_name || 'Not Provided' }}</p>
+            <p class="text-xs font-bold text-slate-500">{{ user.emergency_contact_phone }}</p>
+          </div>
+          <div class="p-5 bg-slate-50 rounded-3xl border border-slate-100">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Secondary Relation</p>
+            <p class="text-sm font-black text-slate-800">{{ user.secondary_contact_name || 'Not Provided' }}</p>
+            <p class="text-xs font-bold text-slate-500">{{ user.secondary_contact_phone }}</p>
+          </div>
+        </div>
+
+        <!-- Security -->
+        <div class="bg-white rounded-[40px] p-8 border border-slate-100 shadow-sm">
+          <h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 pl-1">Security Settings</h3>
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">New Password</label>
+              <input [(ngModel)]="passwords.new_password" type="password" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-indigo-500/10 focus:bg-white transition-all text-sm font-bold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Confirm Password</label>
+              <input [(ngModel)]="passwords.confirm_password" type="password" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-indigo-500/10 focus:bg-white transition-all text-sm font-bold">
+            </div>
+            <button (click)="resetPassword()" class="w-full py-4 bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-200">
+              Update Security
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

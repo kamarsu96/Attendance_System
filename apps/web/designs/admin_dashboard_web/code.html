@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR &amp; Payroll Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5200cc",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#170f23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light font-display text-slate-900">
+<div class="relative flex h-screen w-full overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 bg-white flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined text-2xl">corporate_fare</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 leading-tight">HR Portal</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 py-4">Main Menu</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">event_busy</span>
+<span class="text-sm">Leaves</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-sm">Shifts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm">Payroll</span>
+</a>
+<div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 py-4 mt-6">Analytics &amp; Admin</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-100">
+<div class="flex items-center gap-3 p-2">
+<div class="size-10 rounded-full bg-slate-200 overflow-hidden" data-alt="Admin user profile picture portrait">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCwbt9Nj2cSJkkFtBfvd2AB5DgrNcdza__qTnjgX08twkg3jTToQARsaCFfacBOcml6uUHzgseNlMCdCASbci0aEUK2FXljqoXMOZDhLND8_yr1uyAW_ComAb0pCq9IgBh5nV-a5nvze_Pc1YSITG5k-ppou5H66jX3vljRn708DdCzjfqQ7tpedwga4biifDj_exxKisr-pdXkyeEa-mqfTMmvuUmX_Xvcdlu0e2dHU2S_ukj_ai4DBZIjkorLGh3gnFx6VRVSYVG"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-slate-900 truncate">Alex Sterling</p>
+<p class="text-xs text-slate-500 truncate">Senior Admin</p>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Navigation -->
+<header class="h-16 border-b border-slate-200 bg-white px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-slate-400" placeholder="Search employees, payroll records, or files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Employee</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 space-y-8 max-w-[1400px] mx-auto w-full">
+<!-- Hero Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900">Dashboard Overview</h2>
+<p class="text-slate-500 mt-1">Monitor real-time workforce trends and payroll performance.</p>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-500 font-medium bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+<span class="material-symbols-outlined text-base">calendar_month</span>
+<span>Oct 24, 2023 - Nov 23, 2023</span>
+</div>
+</div>
+<!-- Stats Widgets -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-blue-50 text-blue-600 rounded-lg material-symbols-outlined">groups</span>
+<span class="text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded">+12%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Employees</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1 tracking-tight">1,248</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-green-50 text-green-600 rounded-lg material-symbols-outlined">check_circle</span>
+<span class="text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded">+2%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Present Today</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1 tracking-tight">1,102</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-red-50 text-red-600 rounded-lg material-symbols-outlined">person_off</span>
+<span class="text-red-600 text-xs font-bold bg-red-50 px-2 py-1 rounded">-5%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Absent Today</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1 tracking-tight">86</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-amber-50 text-amber-600 rounded-lg material-symbols-outlined">history</span>
+<span class="text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded">+8%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Late Employees</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1 tracking-tight">60</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-primary/10 text-primary rounded-lg material-symbols-outlined">account_balance_wallet</span>
+<span class="text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded">+3%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Monthly Payroll</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1 tracking-tight">$452,000</h3>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Attendance Trends Chart -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold text-slate-900 leading-tight">Attendance Trends</h4>
+<p class="text-sm text-slate-500">Weekly average participation rate</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-primary">94.2%</span>
+<p class="text-xs text-green-600 font-bold">Avg this week</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-end min-h-[220px]">
+<div class="relative w-full h-full flex items-end justify-between gap-1 px-2">
+<svg class="absolute inset-0" fill="none" height="100%" preserveaspectratio="none" viewbox="0 0 478 150" width="100%">
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H0V109Z" fill="url(#attendanceGradient)"></path>
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#5200cc" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="attendanceGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#5200cc" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#5200cc" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<div class="flex justify-around mt-4 pt-4 border-t border-slate-100">
+<span class="text-xs font-bold text-slate-400">MON</span>
+<span class="text-xs font-bold text-slate-400">TUE</span>
+<span class="text-xs font-bold text-slate-400">WED</span>
+<span class="text-xs font-bold text-slate-400">THU</span>
+<span class="text-xs font-bold text-slate-400">FRI</span>
+<span class="text-xs font-bold text-slate-400 text-primary">SAT</span>
+<span class="text-xs font-bold text-slate-400">SUN</span>
+</div>
+</div>
+</div>
+<!-- Payroll Distribution Chart -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold text-slate-900 leading-tight">Payroll Distribution</h4>
+<p class="text-sm text-slate-500">Spend allocated by department</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-slate-900">$452K</span>
+<p class="text-xs text-red-500 font-bold">Total Nov spend</p>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-4 px-2 min-h-[220px]">
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-slate-100 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 40%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary/40 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary">ENG</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-slate-100 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 65%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary/40 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary">SALES</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-primary/10 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 100%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-primary">HR</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-slate-100 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 85%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary/40 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary">OPS</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-slate-100 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 30%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary/40 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary">MKTG</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-slate-100 rounded-t-lg transition-all duration-300 group-hover:bg-primary/20 relative" style="height: 55%">
+<div class="absolute inset-x-0 top-0 h-1 bg-primary/40 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary">ADM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Card -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<h4 class="text-lg font-bold text-slate-900 leading-tight">Recent Activity</h4>
+<button class="text-sm font-semibold text-primary hover:underline transition-all">View all</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Employee</th>
+<th class="px-6 py-4">Department</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Check-in</th>
+<th class="px-6 py-4">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 overflow-hidden" data-alt="Female employee headshot profile picture">
+<img alt="Sarah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_OyTps1yD9n5tXIzpmnxs_RJpfCeN4sh1xxMNyRahCs5cQjnCULqmP8FgaFqFap21d5eqnpUZ6ariqIvUaYEo65mmNa0wOQMiEoWNbLeoI30j1KHRD6otc0VGUd-ik55I9tNgbt5oDr4UjKZdqC2o6pDTnXlsQUAOsj0nXqhKJtm2wA4l4flmOyhNEkBdFlzVXiI79gNhHtbNoWA9lAZB-2fjMPHkFz8K9VgaGlH2zL7xOLJfWtuXHMOFE0JLF9_UblVSQFAYkvlu"/>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900 truncate">Sarah Johnson</p>
+<p class="text-[11px] text-slate-400 truncate">sarah.j@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Product Design</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-bold text-green-600">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                        Present
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 font-medium">08:45 AM</p>
+<p class="text-[11px] text-slate-400">On time</p>
+</td>
+<td class="px-6 py-4">
+<button class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 overflow-hidden" data-alt="Male employee headshot profile picture">
+<img alt="Marcus" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgEaNvGzVHsnQTuBD3OppciWkK9u88HJ2D8EFTuYkrJ_3c_L504xebVT8rDZve_GOm5MnAFvbhLJF4qkjhLBIJTyfHTiFMiKZcpaQuxK-v8Bv3pfrZtXmKd8AGzB_z-CmlbfrS1vaj5lgmbSWlYRBXSGCol-0hkyLK_y4O1Yy1881PpiSQoPxn9cgHMYsG_R2ksCGt1IL5mvQGO4sI3D3BZPY31ZeU_ptgeErfIHUExfwIo2q4CNduvkMVKps18y9-a5w4unx516wU"/>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900 truncate">Marcus Chen</p>
+<p class="text-[11px] text-slate-400 truncate">m.chen@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Engineering</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-bold text-amber-500">
+<span class="size-1.5 rounded-full bg-amber-500"></span>
+                                        Late
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 font-medium">09:12 AM</p>
+<p class="text-[11px] text-red-400">12 min late</p>
+</td>
+<td class="px-6 py-4">
+<button class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 overflow-hidden" data-alt="Female employee headshot profile picture">
+<img alt="Elena" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsJLXJitc6jWJZYq3d8c1aPYWELFz-KiXqvMKs1YDDhRDuDMRf-iluuPSp8RTIb5v9uxiuz_vHqvVfEVO9uyFTs60IETR_zVwuaaiP-QmZWBnesgkyo9P1XSAnfzBKzy_EWozJhYTJcqHW_HToQUGz44veu_vAZPL-wm3x_wY96SbOPm5wHgVSdONGPJhdJ57SaxWzP5v2328Lhard64hkgUVincILg3_g020I4XtcvPW2SnOU8iQa_Tb4byyY1sTtInewZHn1TVke"/>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900 truncate">Elena Rodriguez</p>
+<p class="text-[11px] text-slate-400 truncate">elena.r@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Marketing</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+<span class="size-1.5 rounded-full bg-slate-300"></span>
+                                        On Leave
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-400 font-medium">—</p>
+<p class="text-[11px] text-slate-400">Annual Leave</p>
+</td>
+<td class="px-6 py-4">
+<button class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

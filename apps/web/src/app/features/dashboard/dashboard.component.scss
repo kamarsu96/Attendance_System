@@ -1,0 +1,7 @@
+/* Dashboard styles */
+.hover-lift {
+  transition: transform 0.2s;
+}
+.hover-lift:hover {
+  transform: translateY(-5px);
+}

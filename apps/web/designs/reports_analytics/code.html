@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseHR - Admin Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5200cc",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#170f23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-3 bg-white dark:bg-background-dark/50 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-black leading-tight tracking-tight">PulseHR</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-md hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-primary flex border-none bg-primary/10 items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-0 border-none bg-primary/10 placeholder:text-primary/60 px-4 pl-2 text-base font-normal" placeholder="Search reports..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-10 w-10 bg-primary/20 rounded-full flex items-center justify-center border-2 border-primary/50 overflow-hidden" data-alt="User avatar placeholder">
+<img alt="Admin User" data-alt="Professional headshot of HR administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6xJ_ewqvrxe8p-X7Yc8fUwq5E6j9QyCZTVR_jU476vf2mfttBSkN590tjD29V1ABznLlJA9J3bVNMuCB9YlKXdX2iwUdmn8D96tOXpvQba19Icr3fPd3R-x1m7oXoGLZciPK_qcvJaR2kT6Q7HOtbECfYH9BOHD-ppHX8FpKji9A6rchXEJlYQZbAbmGq1FfYHozZ7dnyfOMOa4gpuTbsMiFfwgONiBVRsKza9E6mR5m8atXfEIAnckFyea_rEPX3GWPNZGgne3mV"/>
+</div>
+</div>
+</header>
+<main class="flex flex-col flex-1 px-6 md:px-10 lg:px-20 py-8 gap-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-slate-100 text-3xl font-black tracking-tight">Analytics &amp; Reports</h1>
+<p class="text-slate-500 dark:text-slate-400">Comprehensive organizational performance metrics and data exports.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-11 px-6 bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">ios_share</span>
+<span>Export All Data</span>
+</button>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="border-b border-primary/10">
+<div class="flex gap-8">
+<a class="border-b-2 border-primary text-primary pb-4 font-bold text-sm tracking-wide" href="#">OVERVIEW</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors" href="#">SCHEDULED</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors" href="#">CUSTOM BUILDER</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors" href="#">ARCHIVE</a>
+</div>
+</div>
+<!-- Visual Summaries / KPI Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-background-dark/40 p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-green-100 text-green-600 rounded-lg">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-green-500 text-xs font-bold bg-green-500/10 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Average Attendance</p>
+<h3 class="text-2xl font-black mt-1">94.2%</h3>
+</div>
+<div class="bg-white dark:bg-background-dark/40 p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-red-500 text-xs font-bold bg-red-500/10 px-2 py-1 rounded-full">+4.5%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Monthly Payroll</p>
+<h3 class="text-2xl font-black mt-1">$428,240</h3>
+</div>
+<div class="bg-white dark:bg-background-dark/40 p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-orange-100 text-orange-600 rounded-lg">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<span class="text-orange-500 text-xs font-bold bg-orange-500/10 px-2 py-1 rounded-full">-2.1%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Overtime Hours</p>
+<h3 class="text-2xl font-black mt-1">1,240 hrs</h3>
+</div>
+<div class="bg-white dark:bg-background-dark/40 p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-purple-100 text-purple-600 rounded-lg">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<span class="text-blue-500 text-xs font-bold bg-blue-500/10 px-2 py-1 rounded-full">Steady</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Leaves Pending</p>
+<h3 class="text-2xl font-black mt-1">18</h3>
+</div>
+</div>
+<!-- Report Grid Section -->
+<div class="flex flex-col gap-6">
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Report Categories</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Attendance Card -->
+<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-32 h-32 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl">calendar_month</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold">Attendance &amp; Time Tracking</h3>
+<p class="text-slate-500 text-sm mt-1">Daily logs, late arrivals, and absence trends across departments.</p>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">description</span> View Report
+                                        </button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export PDF">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export Excel">
+<span class="material-symbols-outlined text-lg">table_chart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Payroll Card -->
+<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-32 h-32 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl">account_balance_wallet</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold">Payroll &amp; Compensation</h3>
+<p class="text-slate-500 text-sm mt-1">Salary breakdown, tax deductions, and historical payment logs.</p>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">description</span> View Report
+                                        </button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export PDF">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export Excel">
+<span class="material-symbols-outlined text-lg">table_chart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Overtime Card -->
+<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-32 h-32 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl">more_time</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold">Overtime Analysis</h3>
+<p class="text-slate-500 text-sm mt-1">Identify departments with high OT usage and labor cost impact.</p>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">description</span> View Report
+                                        </button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export PDF">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export Excel">
+<span class="material-symbols-outlined text-lg">table_chart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Leave Card -->
+<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-32 h-32 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl">holiday_village</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold">Leave &amp; PTO Management</h3>
+<p class="text-slate-500 text-sm mt-1">Yearly leave balances, upcoming vacations, and approval flows.</p>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">description</span> View Report
+                                        </button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export PDF">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 border border-primary/20 text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Export Excel">
+<span class="material-symbols-outlined text-lg">table_chart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Exports Table -->
+<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/5 overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-primary/10 flex justify-between items-center">
+<h3 class="text-lg font-bold">Recent Generated Reports</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All Exports</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-primary/5 text-slate-500 text-xs uppercase font-bold tracking-wider">
+<th class="px-6 py-3">Report Name</th>
+<th class="px-6 py-3">Format</th>
+<th class="px-6 py-3">Date Generated</th>
+<th class="px-6 py-3">Size</th>
+<th class="px-6 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/10">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Q3_Payroll_Final_Draft</td>
+<td class="px-6 py-4"><span class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-xs font-bold uppercase">PDF</span></td>
+<td class="px-6 py-4 text-slate-500 text-sm">Oct 12, 2023 10:45 AM</td>
+<td class="px-6 py-4 text-slate-500 text-sm">2.4 MB</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary p-1 hover:bg-primary hover:text-white rounded transition-colors"><span class="material-symbols-outlined">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Monthly_Attendance_Sheet_Sept</td>
+<td class="px-6 py-4"><span class="bg-green-100 text-green-600 px-2 py-0.5 rounded text-xs font-bold uppercase">Excel</span></td>
+<td class="px-6 py-4 text-slate-500 text-sm">Oct 05, 2023 09:12 AM</td>
+<td class="px-6 py-4 text-slate-500 text-sm">1.1 MB</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary p-1 hover:bg-primary hover:text-white rounded transition-colors"><span class="material-symbols-outlined">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Overtime_Alerts_Log</td>
+<td class="px-6 py-4"><span class="bg-green-100 text-green-600 px-2 py-0.5 rounded text-xs font-bold uppercase">Excel</span></td>
+<td class="px-6 py-4 text-slate-500 text-sm">Sept 28, 2023 04:30 PM</td>
+<td class="px-6 py-4 text-slate-500 text-sm">450 KB</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary p-1 hover:bg-primary hover:text-white rounded transition-colors"><span class="material-symbols-outlined">download</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark/50 border-t border-primary/10 py-6 px-10 text-center text-slate-500 text-sm">
+<p>© 2023 PulseHR Management Systems. All rights reserved.</p>
+</footer>
+</div>
+</div>
+</body></html>

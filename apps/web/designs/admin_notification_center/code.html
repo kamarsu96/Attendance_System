@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5200cc",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#170f23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>PulseHR | Notification Center</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">PulseHR</h1>
+<p class="text-xs font-medium text-primary uppercase tracking-wider">Enterprise Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Leaves</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="text-sm font-medium">Shifts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<img class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVjK5cXHbZ8wFa2zRQ1f0JlUXF4JZQMKi8lpyVUoxU0x7Vlf9mujvmj8Rx6H0XIOPiCIjuiJwpsF56NEqJbeIhH1IBEaRd9j-ogVpBB4dduAYex34yXAjBw1gK3NqzkbSo8iq4ySY_PbwS06LeJ2eWV8mj5rmm7E9lSFiwj1_6_4dZ4pyLWFbFxlogzwU5hkU_epZgOu5NHjWlyMSMHY9SKPNkWAzx6djkFguZv8tHKqoYqjYp5TVQFsYB9QXaOpFoFsuCaVV6qyWb"/>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Sarah Jenkins</p>
+<p class="text-xs text-slate-500 truncate">Senior HR Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header Section -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Notification Center</h2>
+<p class="text-slate-500 text-sm mt-1">Manage and respond to system-wide alerts and requests.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">done_all</span>
+                        Mark all as read
+                    </button>
+</div>
+<!-- Search and Filters -->
+<div class="mt-8 flex flex-col lg:flex-row gap-6">
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-3 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search notifications, employees, or events..." type="text"/>
+</div>
+<div class="flex items-center border-b border-slate-100 dark:border-slate-800 gap-1 overflow-x-auto">
+<button class="px-6 py-3 text-sm font-bold text-primary border-b-2 border-primary whitespace-nowrap">All</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Unread</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">System</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Leaves</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Payroll</button>
+</div>
+</div>
+</header>
+<!-- Notification List -->
+<section class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-5xl mx-auto space-y-4">
+<!-- Notification Card: Leave (Unread) -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border-l-4 border-primary flex items-start gap-5 group relative">
+<div class="absolute right-4 top-4 w-2.5 h-2.5 bg-primary rounded-full"></div>
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">New Leave Request: John Doe</h3>
+<p class="text-sm text-slate-500 mt-1 line-clamp-2">John has submitted a request for medical leave from Oct 12 to Oct 14. Support documentation is attached.</p>
+</div>
+<span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">2 hours ago</span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors">Approve</button>
+<button class="px-4 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors">Reject</button>
+</div>
+</div>
+</div>
+<!-- Notification Card: Payroll -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start gap-5 hover:border-primary/20 transition-all">
+<div class="flex-shrink-0 w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">Monthly Payroll Processed</h3>
+<p class="text-sm text-slate-500 mt-1">The payroll for September 2023 has been successfully finalized for 142 employees. Bank transfer is pending authorization.</p>
+</div>
+<span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">5 hours ago</span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-1.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg hover:bg-slate-100 transition-colors">View Detailed Report</button>
+</div>
+</div>
+</div>
+<!-- Notification Card: System Alert -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border-l-4 border-amber-500 flex items-start gap-5">
+<div class="flex-shrink-0 w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">System Maintenance Scheduled</h3>
+<p class="text-sm text-slate-500 mt-1">The PulseHR platform will be undergoing scheduled maintenance this Sunday between 02:00 AM and 04:00 AM GMT.</p>
+</div>
+<span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">Yesterday</span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-1.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg hover:bg-slate-100 transition-colors">More Info</button>
+</div>
+</div>
+</div>
+<!-- Notification Card: Shift Update -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start gap-5">
+<div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">event_repeat</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">Shift Conflict Detected</h3>
+<p class="text-sm text-slate-500 mt-1">A scheduling conflict has been detected in the Engineering department for the upcoming week. Two employees assigned to the same station.</p>
+</div>
+<span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">Oct 08, 2023</span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-1.5 bg-primary/10 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">Resolve Conflict</button>
+</div>
+</div>
+</div>
+<!-- Notification Card: New Hire -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start gap-5">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">Onboarding Package: Emily Watson</h3>
+<p class="text-sm text-slate-500 mt-1">Emily has completed 80% of her onboarding tasks. Equipment delivery confirmed for tomorrow.</p>
+</div>
+<span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">Oct 07, 2023</span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-1.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg hover:bg-slate-100 transition-colors">Review Progress</button>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="flex justify-center pt-4">
+<button class="flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-primary transition-colors">
+<span>Show older notifications</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

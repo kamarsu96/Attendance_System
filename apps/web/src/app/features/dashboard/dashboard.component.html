@@ -1,0 +1,234 @@
+<div class="w-full font-display">
+    <!-- Stunning Dashboard Topbar with Calendar Date -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 select-none">
+        <div>
+            <h2 class="text-3xl font-black text-slate-800 tracking-tight leading-none">Dashboard Overview</h2>
+            <p class="text-sm text-slate-400 mt-2 font-bold">Welcome back! Check your workforce stats, newly joined members, and birthdays.</p>
+        </div>
+        <div class="flex items-center gap-3 text-sm font-black text-slate-600 bg-white px-5 py-3 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="material-symbols-outlined text-xl text-indigo-500">calendar_today</span>
+            <span>{{ calendarDate }}</span>
+        </div>
+    </div>
+
+    <!-- Interactive Time Attendance Tracking Widget -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <!-- Live Clock in Card -->
+        <div class="md:col-span-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-3xl border border-indigo-500/30 shadow-xl shadow-indigo-500/20 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col justify-between h-full">
+                <div>
+                    <span class="text-[10px] bg-white/20 text-white border border-white/10 px-3 py-1 rounded-xl uppercase font-black tracking-widest">Mark Attendance</span>
+                    <h3 class="text-xl font-black mt-3 mb-1 tracking-tight">Clock In / Clock Out</h3>
+                    <p class="text-xs text-indigo-100 font-bold mb-4">Keep track of your active time today.</p>
+                </div>
+                <button (click)="clockToggle()" class="w-full py-3 bg-white hover:bg-slate-50 text-indigo-600 font-black rounded-2xl text-sm transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-black/10">
+                    {{ isClockedIn ? 'Clock Out Now' : 'Clock In Now' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- 3 Modern Statistics Cards -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between select-none">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center border border-emerald-100/60 group-hover:scale-105 transition-all">
+                    <span class="material-symbols-outlined text-2xl">group</span>
+                </div>
+                <span class="text-xs font-black px-2.5 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100/60 rounded-xl">Active</span>
+            </div>
+            <div class="mt-4">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Total Employees</p>
+                <h3 class="text-3xl font-black text-slate-800 tracking-tight mt-1">{{ stats.length ? stats[0].value : '14' }}</h3>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between select-none">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center border border-indigo-100/60 group-hover:scale-105 transition-all">
+                    <span class="material-symbols-outlined text-2xl">domain</span>
+                </div>
+                <span class="text-xs font-black px-2.5 py-1 bg-indigo-50 text-indigo-600 border border-indigo-100/60 rounded-xl">+12 Dep</span>
+            </div>
+            <div class="mt-4">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Total Departments</p>
+                <h3 class="text-3xl font-black text-slate-800 tracking-tight mt-1">12</h3>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between select-none">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center border border-amber-100/60 group-hover:scale-105 transition-all">
+                    <span class="material-symbols-outlined text-2xl">cake</span>
+                </div>
+                <span class="text-xs font-black px-2.5 py-1 bg-amber-50 text-amber-600 border border-amber-100/60 rounded-xl">Upcoming</span>
+            </div>
+            <div class="mt-4">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Upcoming Birthdays</p>
+                <h3 class="text-3xl font-black text-slate-800 tracking-tight mt-1">{{ birthdays.length || '3' }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance & Headcount Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+        <!-- Attendance Overview -->
+        <div class="lg:col-span-2 bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h4 class="text-lg font-black text-slate-800 tracking-tight">Attendance Overview</h4>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Weekly Present vs Absent</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                        <span class="text-[11px] font-black text-slate-500 uppercase tracking-widest">Present</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 bg-indigo-100 rounded-full"></div>
+                        <span class="text-[11px] font-black text-slate-500 uppercase tracking-widest">Absent/Leave</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Bar Chart -->
+            <div class="h-64 flex items-end justify-between gap-4 px-2">
+                <div *ngFor="let day of attendanceTrend" class="flex-1 flex flex-col items-center gap-3 group">
+                    <div class="w-full flex items-end justify-center gap-1.5 h-48">
+                        <div class="w-4 bg-indigo-100 rounded-t-lg transition-all group-hover:bg-indigo-200" [style.height.%]="day.absent"></div>
+                        <div class="w-4 bg-indigo-600 rounded-t-lg transition-all group-hover:scale-y-110 origin-bottom" [style.height.%]="day.present"></div>
+                    </div>
+                    <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">{{ day.day }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Headcount by Dept -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+            <h4 class="text-lg font-black text-slate-800 tracking-tight">Headcount by Dept</h4>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1 mb-8">Workforce Distribution</p>
+
+            <div class="space-y-6">
+                <div *ngFor="let dept of departmentCounts" class="space-y-2">
+                    <div class="flex justify-between items-center text-xs font-black uppercase tracking-widest">
+                        <span class="text-slate-600">{{ dept.name }}</span>
+                        <span class="text-slate-400">{{ dept.count }} Emp</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-1000" [ngClass]="dept.color" [style.width.%]="(dept.count / 20) * 100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Additions: Newly Joined & Upcoming Birthdays -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10 select-none">
+        <!-- Newly Joined Employees -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h4 class="text-lg font-black text-slate-800 tracking-tight">Newly Joined Employees</h4>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Latest onboardings</p>
+                </div>
+                <button routerLink="/employees" class="text-xs font-black text-indigo-600 hover:text-indigo-500 transition-colors uppercase tracking-widest">View all users</button>
+            </div>
+            <div class="divide-y divide-slate-100 flex-1 flex flex-col justify-center min-h-[160px]">
+                <div *ngFor="let emp of newlyJoinedEmployees" class="flex items-center justify-between py-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-slate-50 text-indigo-600 border border-slate-200/60 rounded-xl flex items-center justify-center font-black text-sm">
+                            {{ emp.initials || 'N' }}
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-slate-800">{{ emp.name }}</p>
+                            <p class="text-xs font-bold text-slate-400">{{ emp.dept || 'Engineering' }}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black text-emerald-600 bg-emerald-50 border border-emerald-100/60 px-3 py-1 rounded-xl">New</span>
+                </div>
+                <p *ngIf="!newlyJoinedEmployees.length" class="text-slate-400 text-xs font-bold text-center py-4">No new employees recently.</p>
+            </div>
+        </div>
+
+        <!-- Employee Birthdays -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h4 class="text-lg font-black text-slate-800 tracking-tight">Upcoming Birthdays</h4>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Special days this month</p>
+                </div>
+                <span class="material-symbols-outlined text-2xl text-amber-500">cake</span>
+            </div>
+            <div class="divide-y divide-slate-100 flex-1 flex flex-col justify-center min-h-[160px]">
+                <div *ngFor="let emp of birthdays" class="flex items-center justify-between py-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-50 text-amber-600 border border-amber-100/60 rounded-xl flex items-center justify-center font-black text-sm">
+                            {{ emp.initials || 'B' }}
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-slate-800">{{ emp.name }}</p>
+                            <p class="text-xs font-bold text-slate-400">{{ emp.email }}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black text-amber-600 bg-amber-50 border border-amber-100/60 px-3 py-1 rounded-xl">Happy Birthday!</span>
+                </div>
+                <p *ngIf="!birthdays.length" class="text-slate-400 text-xs font-bold text-center py-4">No birthdays recorded this month.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Previous Recent Activity Card -->
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden select-none">
+        <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
+            <div>
+                <h4 class="text-lg font-black text-slate-800 tracking-tight leading-tight">Recent Live Activity</h4>
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Active Check-ins and leaves</p>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-slate-50/50 text-slate-400 text-[11px] font-black uppercase tracking-widest border-b border-slate-100">
+                        <th class="px-8 py-5">Employee</th>
+                        <th class="px-8 py-5">Department</th>
+                        <th class="px-8 py-5 text-center">Status</th>
+                        <th class="px-8 py-5">Check-in</th>
+                        <th class="px-8 py-5">Check-out</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    <tr *ngFor="let activity of recentActivity" class="hover:bg-slate-50/30 transition-colors">
+                        <td class="px-8 py-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-slate-50 overflow-hidden border border-slate-100 shadow-sm flex items-center justify-center text-indigo-600 font-black">
+                                    {{ activity.name ? activity.name[0].toUpperCase() : 'EE' }}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-black text-slate-800 truncate tracking-tight">{{activity.name}}</p>
+                                    <p class="text-xs text-slate-400 font-bold truncate tracking-tight mt-0.5">{{activity.email}}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="text-[11px] font-black text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100/60 uppercase">{{activity.dept}}</span>
+                        </td>
+                        <td class="px-8 py-5 text-center">
+                            <div class="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl font-black text-xs border"
+                                [ngClass]="{
+                                    'text-emerald-700 bg-emerald-50 border-emerald-100': activity.status === 'Present',
+                                    'text-amber-700 bg-amber-50 border-amber-100': activity.status === 'Late'
+                                }">
+                                {{activity.status}}
+                            </div>
+                        </td>
+                        <td class="px-8 py-5">
+                            <p class="text-sm text-slate-700 font-black tracking-tight">{{activity.checkIn}}</p>
+                        </td>
+                        <td class="px-8 py-5">
+                            <p class="text-sm text-slate-700 font-black tracking-tight">{{activity.checkOut}}</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
