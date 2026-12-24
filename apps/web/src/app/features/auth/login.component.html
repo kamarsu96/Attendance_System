@@ -1,91 +1,75 @@
-<div class="h-screen bg-slate-50 font-display flex flex-col md:flex-row overflow-hidden select-none">
-    <!-- Beautiful Visual Panel on the Left -->
-    <div class="hidden md:flex flex-1 bg-gradient-to-tr from-indigo-900 via-indigo-800 to-purple-800 p-16 flex-col justify-between relative overflow-hidden">
-        <!-- Abstract glowing orbs -->
-        <div class="absolute -top-20 -right-20 w-80 h-80 bg-purple-500/30 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-500/30 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="page">
+  <app-login-brand></app-login-brand>
 
-        <div class="flex items-center gap-3 relative z-10">
-            <div class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-white border border-white/20 shadow-lg">
-                <span class="material-symbols-outlined text-3xl">domain</span>
-            </div>
-            <h1 class="text-3xl font-black text-white tracking-tight">Unified HR Portal</h1>
+  <main class="content">
+    <form class="card" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <h1>Welcome back</h1>
+      <p class="subtitle wide-only">Sign in to continue to your WORKORA workspace.</p>
+      <p class="subtitle phone-only">Sign in to access your workspace.</p>
+
+      <div *ngIf="banner" class="banner" [ngClass]="banner.tone" [attr.role]="banner.tone === 'danger' ? 'alert' : 'status'">
+        <span class="badge" aria-hidden="true">{{ banner.tone === 'success' ? '✓' : '!' }}</span>
+        <span>{{ banner.text }}</span>
+      </div>
+      <button *ngIf="banner?.retry" class="button outline" type="button" (click)="onSubmit()">Try again</button>
+
+      <!-- <div class="field">
+        <label for="organisation_code">Organisation / Workspace Code</label>
+        <input id="organisation_code" formControlName="organisation_code" placeholder="Enter your organisation code."
+          autocomplete="organization" autocapitalize="characters" spellcheck="false" autofocus
+          [attr.aria-invalid]="errors.organisation_code !== undefined" aria-describedby="organisation_code_error"
+          (input)="clearError('organisation_code')" />
+        <ng-container *ngTemplateOutlet="fieldError; context: { id: 'organisation_code_error', text: errors.organisation_code }"></ng-container>
+      </div> -->
+
+      <div class="field">
+        <label for="username">Email Address / Username</label>
+        <input id="username" formControlName="username" autofocus placeholder="Enter your email or username."
+          autocomplete="username" autocapitalize="none" spellcheck="false"
+          [attr.aria-invalid]="errors.username !== undefined" aria-describedby="username_error"
+          (input)="clearError('username')" />
+        <ng-container *ngTemplateOutlet="fieldError; context: { id: 'username_error', text: errors.username }"></ng-container>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" formControlName="password" placeholder="Enter your password."
+            autocomplete="current-password" [type]="showPassword ? 'text' : 'password'"
+            [attr.aria-invalid]="errors.password !== undefined" aria-describedby="password_error"
+            (input)="clearError('password')" />
+          <button type="button" aria-label="Show password" [attr.aria-pressed]="showPassword"
+            [disabled]="state !== 'idle'" (click)="togglePassword()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              <path *ngIf="showPassword" d="M4 4l16 16" />
+            </svg>
+          </button>
         </div>
+        <ng-container *ngTemplateOutlet="fieldError; context: { id: 'password_error', text: errors.password }"></ng-container>
+      </div>
 
-        <div class="relative z-10">
-            <h2 class="text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">Enterprise Resource Planning Made Simple & Stunning</h2>
-            <p class="text-indigo-200 font-medium text-base max-w-md">The most premium and intelligent platform inspired directly by Zoho People & Zoho Payroll.</p>
-        </div>
+      <div class="options">
+        <label class="remember"><input type="checkbox" formControlName="remember" /> Remember me</label>
+        <button class="link" type="button" [disabled]="state !== 'idle'"
+          (click)="showHelp('To reset your password, contact your administrator.')">Forgot password?</button>
+      </div>
 
-        <div class="flex items-center justify-between relative z-10 text-white/50 text-xs font-bold border-t border-white/10 pt-6">
-            <span>© 2026 Zoho Inspired HR. All Rights Reserved.</span>
-            <div class="flex gap-4">
-                <a href="#" class="hover:text-white transition-colors">Privacy</a>
-                <a href="#" class="hover:text-white transition-colors">Terms</a>
-            </div>
-        </div>
-    </div>
+      <button class="button" [ngClass]="state" type="submit" [disabled]="state !== 'idle'">
+        {{ state === 'loading' ? 'Signing in…' : state === 'success' ? 'Opening your workspace…' : 'Sign in' }}
+      </button>
 
-    <!-- Stunning Glassmorphic Login Card on the Right -->
-    <div class="flex-1 flex flex-col justify-center items-center p-8 relative min-h-0 bg-white">
-        <!-- Subtle decor orbs -->
-        <div class="absolute top-1/4 right-1/4 w-72 h-72 bg-indigo-100/40 rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="absolute bottom-1/4 left-1/4 w-72 h-72 bg-purple-100/40 rounded-full blur-[100px] pointer-events-none"></div>
+      <button class="link help wide-only" type="button" (click)="showHelp(supportText)">Need help? Contact support</button>
+    </form>
 
-        <div class="w-full max-w-[420px] bg-white border border-slate-100 rounded-3xl p-8 md:p-10 shadow-2xl shadow-slate-200/50 relative z-10">
-            <div class="mb-8 text-center">
-                <div class="inline-flex items-center justify-center w-14 h-14 bg-indigo-50 border border-indigo-100/60 rounded-2xl mb-4 shadow-sm">
-                    <span class="material-symbols-outlined text-indigo-600 text-3xl font-light">fingerprint</span>
-                </div>
-                <h2 class="text-2xl font-black text-slate-800 tracking-tight mb-2">Welcome Back</h2>
-                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Sign in to your enterprise account</p>
-            </div>
-
-            <!-- Login Form -->
-            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
-                <!-- Email Field -->
-                <div class="space-y-1.5">
-                    <label class="text-xs font-black uppercase tracking-widest text-slate-400 ml-1" for="email">Email Address</label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">mail</span>
-                        <input
-                            class="w-full pl-12 pr-4 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400 text-slate-800 font-semibold text-sm"
-                            id="email" formControlName="username" placeholder="name@company.com" type="email" />
-                    </div>
-                </div>
-
-                <!-- Password Field -->
-                <div class="space-y-1.5">
-                    <div class="flex items-center justify-between px-1">
-                        <label class="text-xs font-black uppercase tracking-widest text-slate-400" for="password">Password</label>
-                        <a class="text-[10px] font-black text-indigo-600 hover:text-indigo-500 uppercase tracking-widest transition-colors" href="#">Forgot Password?</a>
-                    </div>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">lock</span>
-                        <input
-                            class="w-full pl-12 pr-12 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400 text-slate-800 font-semibold text-sm"
-                            id="password" formControlName="password" placeholder="••••••••" [type]="showPassword ? 'text' : 'password'" />
-                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors" type="button" (click)="togglePassword()">
-                            <span class="material-symbols-outlined text-xl">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Remember Me -->
-                <div class="flex items-center gap-3 px-1">
-                    <input class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500/20 accent-indigo-600 cursor-pointer" id="remember" type="checkbox" />
-                    <label class="text-xs font-bold text-slate-500 cursor-pointer select-none" for="remember">Keep me signed in</label>
-                </div>
-
-                <!-- Sign In Button -->
-                <button
-                    class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black rounded-2xl shadow-xl shadow-indigo-500/25 transition-all hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50"
-                    type="submit" [disabled]="loginForm.invalid || loading">
-                    <span *ngIf="loading" class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
-                    <span class="text-base font-bold tracking-tight">{{ loading ? 'Authenticating...' : 'Sign In' }}</span>
-                    <span *ngIf="!loading" class="material-symbols-outlined text-xl font-bold">arrow_forward</span>
-                </button>
-            </form>
-        </div>
-    </div>
+    <footer>
+      <button class="link phone-only" type="button" (click)="showHelp(supportText)">Need help? Contact support</button>
+      <p>© WORKORA. All rights reserved.</p>
+    </footer>
+  </main>
 </div>
+
+<ng-template #fieldError let-id="id" let-text="text">
+  <p class="error" [id]="id" aria-live="polite"><ng-container *ngIf="text"><span class="badge" aria-hidden="true">!</span>{{ text }}</ng-container></p>
+</ng-template>

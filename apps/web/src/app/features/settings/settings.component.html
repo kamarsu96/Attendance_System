@@ -1,15 +1,15 @@
 <header class="relative mb-12 z-10">
     <!-- Background Decor -->
-    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 rounded-3xl blur-3xl -z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/10 to-primary-hover/10 rounded-3xl blur-3xl -z-10"></div>
     
     <div class="bg-white/60 backdrop-blur-xl border border-white/40 shadow-xl shadow-slate-200/50 rounded-3xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
         <div class="relative z-10">
-            <h2 class="text-4xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Global Settings</h2>
+            <h2 class="text-4xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-hover">Global Settings</h2>
             <p class="text-slate-500 font-medium mt-2 max-w-lg text-sm">Configure your organization's core identity, structure, leave configurations, and access security.</p>
         </div>
         <div class="flex gap-4 relative z-10">
             <button class="px-6 py-2.5 text-sm font-bold text-slate-600 bg-white/50 hover:bg-white border border-slate-200 rounded-xl transition-all hover:shadow-md hover:-translate-y-0.5 active:translate-y-0">Discard</button>
-            <button (click)="saveSettings()" class="px-6 py-2.5 text-sm font-black text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-xl shadow-lg shadow-indigo-500/30 transition-all hover:shadow-xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 border border-white/20">
+            <button (click)="saveSettings()" class="px-6 py-2.5 text-sm font-black text-white bg-gradient-to-r from-primary to-primary-hover hover:from-primary-hover hover:to-primary-hover rounded-xl shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 border border-white/20">
                 <span class="material-symbols-outlined text-[18px]">save</span>
                 Save Configuration
             </button>
@@ -19,38 +19,38 @@
     <!-- Animated Tabs Navigation -->
     <div class="flex items-center gap-2 mt-8 px-2 overflow-x-auto no-scrollbar">
         <button (click)="setActiveTab('profile')" class="relative px-6 py-3 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center gap-2 group"
-            [ngClass]="activeTab === 'profile' ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'">
+            [ngClass]="activeTab === 'profile' ? 'text-primary-hover bg-primary-tint' : 'text-slate-500 hover:text-ink hover:bg-slate-100/50'">
             <span class="material-symbols-outlined text-[20px]" [ngClass]="{'font-fill': activeTab === 'profile'}">domain</span>
             Company Profile
-            <div *ngIf="activeTab === 'profile'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-600 rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
+            <div *ngIf="activeTab === 'profile'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
         </button>
         
         <button (click)="setActiveTab('structure')" class="relative px-6 py-3 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center gap-2 group"
-            [ngClass]="activeTab === 'structure' ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'">
+            [ngClass]="activeTab === 'structure' ? 'text-primary-hover bg-primary-tint' : 'text-slate-500 hover:text-ink hover:bg-slate-100/50'">
             <span class="material-symbols-outlined text-[20px]" [ngClass]="{'font-fill': activeTab === 'structure'}">account_tree</span>
             Organizational Structure
-            <div *ngIf="activeTab === 'structure'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-600 rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
+            <div *ngIf="activeTab === 'structure'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
         </button>
 
         <button (click)="setActiveTab('leave')" class="relative px-6 py-3 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center gap-2 group"
-            [ngClass]="activeTab === 'leave' ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'">
+            [ngClass]="activeTab === 'leave' ? 'text-primary-hover bg-primary-tint' : 'text-slate-500 hover:text-ink hover:bg-slate-100/50'">
             <span class="material-symbols-outlined text-[20px]" [ngClass]="{'font-fill': activeTab === 'leave'}">event_busy</span>
             Leave Configuration
-            <div *ngIf="activeTab === 'leave'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-600 rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
+            <div *ngIf="activeTab === 'leave'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
         </button>
 
         <button (click)="setActiveTab('roles-users')" class="relative px-6 py-3 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center gap-2 group"
-            [ngClass]="activeTab === 'roles-users' ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'">
+            [ngClass]="activeTab === 'roles-users' ? 'text-primary-hover bg-primary-tint' : 'text-slate-500 hover:text-ink hover:bg-slate-100/50'">
             <span class="material-symbols-outlined text-[20px]" [ngClass]="{'font-fill': activeTab === 'roles-users'}">security</span>
             Roles & Users
-            <div *ngIf="activeTab === 'roles-users'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-600 rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
+            <div *ngIf="activeTab === 'roles-users'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
         </button>
 
         <button (click)="setActiveTab('rbac')" class="relative px-6 py-3 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center gap-2 group"
-            [ngClass]="activeTab === 'rbac' ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'">
+            [ngClass]="activeTab === 'rbac' ? 'text-primary-hover bg-primary-tint' : 'text-slate-500 hover:text-ink hover:bg-slate-100/50'">
             <span class="material-symbols-outlined text-[20px]" [ngClass]="{'font-fill': activeTab === 'rbac'}">admin_panel_settings</span>
             Access Control
-            <div *ngIf="activeTab === 'rbac'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-600 rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
+            <div *ngIf="activeTab === 'rbac'" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(79,70,229,0.5)]"></div>
         </button>
     </div>
 </header>
@@ -64,9 +64,9 @@
             <div class="flex items-start gap-12">
                 <div class="flex-shrink-0">
                     <div class="relative group cursor-pointer" (click)="logoInput.click()">
-                        <div class="w-36 h-36 rounded-3xl bg-gradient-to-tr from-slate-100 to-white shadow-inner flex items-center justify-center border-2 border-dashed border-indigo-200 group-hover:border-indigo-400 transition-colors overflow-hidden">
+                        <div class="w-36 h-36 rounded-3xl bg-gradient-to-tr from-slate-100 to-white shadow-inner flex items-center justify-center border-2 border-dashed border-primary/30 group-hover:border-primary transition-colors overflow-hidden">
                             <img *ngIf="companyInfo.logo_url" [src]="companyInfo.logo_url" class="w-full h-full object-cover">
-                            <span *ngIf="!companyInfo.logo_url" class="material-symbols-outlined text-5xl text-indigo-300">add_photo_alternate</span>
+                            <span *ngIf="!companyInfo.logo_url" class="material-symbols-outlined text-5xl text-primary">add_photo_alternate</span>
                         </div>
                         <input #logoInput type="file" (change)="onLogoSelected($event)" class="hidden" accept="image/*">
                         <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-3xl">
@@ -76,16 +76,16 @@
                 </div>
                 <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="col-span-2">
-                        <label class="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Company Legal Name</label>
-                        <input class="w-full bg-white/50 backdrop-blur-sm border border-slate-200 rounded-2xl px-5 py-3.5 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 font-semibold" type="text" [(ngModel)]="companyInfo.name" />
+                        <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2 pl-1">Company Legal Name</label>
+                        <input class="w-full bg-white/50 backdrop-blur-sm border border-slate-200 rounded-2xl px-5 py-3.5 focus:ring-4 focus:ring-primary/10 transition-all text-ink font-semibold" type="text" [(ngModel)]="companyInfo.name" />
                     </div>
                     <div>
-                        <label class="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Website URL</label>
-                        <input class="w-full bg-white/50 border border-slate-200 rounded-2xl pl-5 pr-5 py-3.5 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 font-semibold" type="text" [(ngModel)]="companyInfo.website" />
+                        <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2 pl-1">Website URL</label>
+                        <input class="w-full bg-white/50 border border-slate-200 rounded-2xl pl-5 pr-5 py-3.5 focus:ring-4 focus:ring-primary/10 transition-all text-ink font-semibold" type="text" [(ngModel)]="companyInfo.website" />
                     </div>
                     <div>
-                        <label class="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Primary Support Email</label>
-                        <input class="w-full bg-white/50 border border-slate-200 rounded-2xl pl-5 pr-5 py-3.5 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 font-semibold" type="email" [(ngModel)]="companyInfo.email" />
+                        <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2 pl-1">Primary Support Email</label>
+                        <input class="w-full bg-white/50 border border-slate-200 rounded-2xl pl-5 pr-5 py-3.5 focus:ring-4 focus:ring-primary/10 transition-all text-ink font-semibold" type="email" [(ngModel)]="companyInfo.email" />
                     </div>
                 </div>
             </div>
@@ -98,28 +98,28 @@
         <!-- Sub-tabs for Structure matching Dolfino screenshot style -->
         <div class="flex items-center gap-6 mb-8 border-b border-slate-100 pb-2">
             <button (click)="setSubTab('hierarchy')" class="pb-3 text-sm font-black transition-all relative"
-                [ngClass]="activeSubTab === 'hierarchy' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600'">
+                [ngClass]="activeSubTab === 'hierarchy' ? 'text-primary-hover' : 'text-slate-500 hover:text-slate-600'">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-xl">account_tree</span>
                     Hierarchy Tree
                 </div>
-                <div *ngIf="activeSubTab === 'hierarchy'" class="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 rounded-full"></div>
+                <div *ngIf="activeSubTab === 'hierarchy'" class="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-full"></div>
             </button>
             <button (click)="setSubTab('roles')" class="pb-3 text-sm font-black transition-all relative"
-                [ngClass]="activeSubTab === 'roles' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600'">
+                [ngClass]="activeSubTab === 'roles' ? 'text-primary-hover' : 'text-slate-500 hover:text-slate-600'">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-xl">shield</span>
                     Roles Hierarchy
                 </div>
-                <div *ngIf="activeSubTab === 'roles'" class="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 rounded-full"></div>
+                <div *ngIf="activeSubTab === 'roles'" class="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-full"></div>
             </button>
             <button (click)="setSubTab('departments')" class="pb-3 text-sm font-black transition-all relative"
-                [ngClass]="activeSubTab === 'departments' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600'">
+                [ngClass]="activeSubTab === 'departments' ? 'text-primary-hover' : 'text-slate-500 hover:text-slate-600'">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-xl">domain</span>
                     Departments
                 </div>
-                <div *ngIf="activeSubTab === 'departments'" class="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 rounded-full"></div>
+                <div *ngIf="activeSubTab === 'departments'" class="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-full"></div>
             </button>
         </div>
 
@@ -127,13 +127,13 @@
         <div *ngIf="activeSubTab === 'hierarchy'" class="animate-[fade-in_0.3s_ease-out]">
             <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40">
                 <div class="flex items-center justify-between mb-8">
-                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Organization Hierarchy</h3>
+                    <h3 class="text-2xl font-black text-ink tracking-tight">Organization Hierarchy</h3>
                     <div class="flex gap-2">
                         <button class="px-4 py-2 bg-slate-50 text-slate-600 text-xs font-black uppercase rounded-xl border border-slate-100 flex items-center gap-2">
                             <span class="material-symbols-outlined text-sm">groups</span>
                             Dept + Role
                         </button>
-                        <button class="px-4 py-2 bg-white text-slate-400 text-xs font-black uppercase rounded-xl border border-slate-100 flex items-center gap-2">
+                        <button class="px-4 py-2 bg-white text-slate-500 text-xs font-black uppercase rounded-xl border border-slate-100 flex items-center gap-2">
                             <span class="material-symbols-outlined text-sm">hub</span>
                             Org Chart
                         </button>
@@ -146,10 +146,10 @@
                         <!-- Dept Header -->
                         <div class="px-6 py-4 flex items-center justify-between border-b border-slate-50">
                             <div class="flex items-center gap-4">
-                                <div class="w-1.5 h-8 bg-indigo-600 rounded-full"></div>
+                                <div class="w-1.5 h-8 bg-primary rounded-full"></div>
                                 <div>
-                                    <h4 class="font-black text-slate-800">{{ dept.department_name }}</h4>
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Division Level</p>
+                                    <h4 class="font-black text-ink">{{ dept.department_name }}</h4>
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Division Level</p>
                                 </div>
                             </div>
                             <span class="material-symbols-outlined text-slate-300">expand_more</span>
@@ -160,16 +160,16 @@
                             <div class="ml-8 space-y-4">
                                 <div *ngFor="let emp of getEmployeesByDept(dept.id)" 
                                      class="flex items-center gap-4 p-3 bg-white border border-slate-100 rounded-2xl w-fit min-w-[300px] shadow-sm">
-                                    <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-black text-sm">
+                                    <div class="w-10 h-10 rounded-full bg-primary-tint flex items-center justify-center text-primary-hover font-black text-sm">
                                         {{ emp.first_name[0] }}
                                     </div>
                                     <div>
-                                        <p class="text-sm font-black text-slate-800">{{ emp.first_name }} {{ emp.last_name }}</p>
-                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{{ emp.designation_name || 'Staff' }}</p>
+                                        <p class="text-sm font-black text-ink">{{ emp.first_name }} {{ emp.last_name }}</p>
+                                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">{{ emp.designation_name || 'Staff' }}</p>
                                     </div>
-                                    <div class="ml-auto w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+                                    <div class="ml-auto w-2 h-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
                                 </div>
-                                <div *ngIf="!getEmployeesByDept(dept.id).length" class="text-xs font-bold text-slate-400 italic py-2">
+                                <div *ngIf="!getEmployeesByDept(dept.id).length" class="text-xs font-bold text-slate-500 italic py-2">
                                     No employees assigned to this department.
                                 </div>
                             </div>
@@ -184,23 +184,23 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Hierarchy Preview (Left) -->
                 <div class="lg:col-span-2 bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 min-h-[600px]">
-                    <h4 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">
-                        <span class="material-symbols-outlined text-indigo-600">account_tree</span>
+                    <h4 class="text-xl font-black text-ink mb-8 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-hover">account_tree</span>
                         Hierarchy Preview
                     </h4>
                     
                     <div class="role-tree-container">
                         <div *ngFor="let root of roleHierarchy" class="mb-10 last:mb-0">
-                            <div class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-3xl w-fit min-w-[300px] shadow-lg shadow-slate-100 border-l-[6px] border-l-indigo-600 transition-transform hover:-translate-y-1">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-inner">
+                            <div class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-3xl w-fit min-w-[300px] shadow-lg shadow-slate-100 border-l-[6px] border-l-primary transition-transform hover:-translate-y-1">
+                                <div class="w-10 h-10 rounded-xl bg-primary-tint flex items-center justify-center text-primary-hover shadow-inner">
                                     <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <p class="text-base font-black text-slate-800">{{ root.role_name }}</p>
-                                        <span class="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full uppercase tracking-tighter">ID: AD10{{root.id}}</span>
+                                        <p class="text-base font-black text-ink">{{ root.role_name }}</p>
+                                        <span class="text-[9px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full uppercase tracking-tighter">ID: AD10{{root.id}}</span>
                                     </div>
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">{{ root.children.length }} sub-roles attached</p>
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">{{ root.children.length }} sub-roles attached</p>
                                 </div>
                             </div>
                             
@@ -210,40 +210,40 @@
                     </div>
 
                     <div class="mt-12 p-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-                        <p class="text-xs font-bold text-slate-400 text-center">Roles without a parent are top-level. Set "Reports To" on the right to build the hierarchy.</p>
+                        <p class="text-xs font-bold text-slate-500 text-center">Roles without a parent are top-level. Set "Reports To" on the right to build the hierarchy.</p>
                     </div>
                 </div>
 
                 <!-- All Roles List (Right) -->
                 <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 h-fit">
                     <div class="flex items-center justify-between mb-8">
-                        <h4 class="text-xl font-black text-slate-800">All Roles ({{ roles.length }})</h4>
-                        <button (click)="addRole()" class="px-4 py-2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-indigo-200 hover:-translate-y-0.5 transition-all">
+                        <h4 class="text-xl font-black text-ink">All Roles ({{ roles.length }})</h4>
+                        <button (click)="addRole()" class="px-4 py-2 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/30 hover:-translate-y-0.5 transition-all">
                             + Create Role
                         </button>
                     </div>
 
                     <div class="space-y-4">
-                        <div *ngFor="let role of roles" class="p-4 bg-white border border-slate-100 rounded-2xl hover:border-indigo-100 transition-all shadow-sm">
+                        <div *ngFor="let role of roles" class="p-4 bg-white border border-slate-100 rounded-2xl hover:border-primary/20 transition-all shadow-sm">
                             <div class="flex items-center justify-between mb-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+                                    <div class="w-8 h-8 rounded-lg bg-primary-tint flex items-center justify-center text-primary-hover">
                                         <span class="material-symbols-outlined text-base">shield</span>
                                     </div>
                                     <div>
-                                        <p class="text-sm font-black text-slate-800">{{ role.role_name }}</p>
-                                        <p class="text-[9px] font-bold text-slate-400">ID: AD10{{role.id}}</p>
+                                        <p class="text-sm font-black text-ink">{{ role.role_name }}</p>
+                                        <p class="text-[9px] font-bold text-slate-500">ID: AD10{{role.id}}</p>
                                     </div>
                                 </div>
                                 <div class="flex gap-1">
                                     <button class="p-1.5 text-slate-300 hover:text-slate-600"><span class="material-symbols-outlined text-lg">edit</span></button>
-                                    <button (click)="deleteRole(role.id)" class="p-1.5 text-slate-300 hover:text-red-500"><span class="material-symbols-outlined text-lg">delete</span></button>
+                                    <button (click)="deleteRole(role.id)" class="p-1.5 text-slate-300 hover:text-danger"><span class="material-symbols-outlined text-lg">delete</span></button>
                                 </div>
                             </div>
                             
                             <div class="flex items-center justify-between pt-3 border-t border-slate-50">
                                 <div class="flex-1">
-                                    <p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Reports To:</p>
+                                    <p class="text-[9px] font-bold text-slate-500 uppercase mb-1">Reports To:</p>
                                     <select [ngModel]="role.parent_role_id || 'null'" 
                                             (ngModelChange)="updateRoleParent(role.id, $event)"
                                             class="w-full bg-slate-50 border-none text-[11px] font-black text-slate-600 py-1.5 px-2 rounded-lg outline-none cursor-pointer">
@@ -256,7 +256,7 @@
                                 <div class="ml-4 pt-4">
                                     <label class="relative inline-flex items-center cursor-pointer scale-75">
                                         <input type="checkbox" checked class="sr-only peer">
-                                        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-success after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
                                     </label>
                                 </div>
                             </div>
@@ -279,7 +279,7 @@
                     <div class="absolute -left-7 top-8 w-7 h-px bg-slate-200/60"></div>
                     
                     <div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-2xl w-fit min-w-[240px] shadow-sm hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+                        <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500 group-hover:text-primary-hover transition-colors">
                             <span class="material-symbols-outlined text-lg">shield_person</span>
                         </div>
                         <div>
@@ -287,7 +287,7 @@
                                 <p class="text-sm font-black text-slate-700">{{ node.role_name }}</p>
                                 <span class="text-[9px] font-bold text-slate-300 uppercase px-1.5 py-0.5 bg-slate-50 rounded-md">ID: AD10{{node.id}}</span>
                             </div>
-                            <p *ngIf="node.children.length" class="text-[9px] font-bold text-indigo-400 uppercase tracking-tighter">{{ node.children.length }} sub-role{{node.children.length > 1 ? 's' : ''}}</p>
+                            <p *ngIf="node.children.length" class="text-[9px] font-bold text-primary-hover uppercase tracking-tighter">{{ node.children.length }} sub-role{{node.children.length > 1 ? 's' : ''}}</p>
                         </div>
                     </div>
 
@@ -306,10 +306,10 @@
                 <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 flex flex-col min-h-[400px]">
                     <div class="flex items-center justify-between mb-8">
                         <div>
-                            <h3 class="text-2xl font-black text-slate-900">Departments</h3>
+                            <h3 class="text-2xl font-black text-ink">Departments</h3>
                             <p class="text-slate-500 text-sm mt-1 font-medium">Manage company divisions</p>
                         </div>
-                        <button (click)="addDepartment()" class="w-12 h-12 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
+                        <button (click)="addDepartment()" class="w-12 h-12 bg-primary-tint hover:bg-primary text-primary-hover hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
                             <span class="material-symbols-outlined text-2xl">add</span>
                         </button>
                     </div>
@@ -317,7 +317,7 @@
                     <div class="flex-1 space-y-3">
                         <div *ngFor="let dept of departments" class="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-sm transition-all duration-300">
                             <span class="font-bold text-slate-700">{{dept.department_name}}</span>
-                            <button (click)="deleteDepartment(dept.id)" class="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                            <button (click)="deleteDepartment(dept.id)" class="w-8 h-8 rounded-full bg-danger-tint text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">
                                 <span class="material-symbols-outlined text-[18px]">delete</span>
                             </button>
                         </div>
@@ -328,10 +328,10 @@
                 <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 flex flex-col min-h-[400px]">
                     <div class="flex items-center justify-between mb-8">
                         <div>
-                            <h3 class="text-2xl font-black text-slate-900">Company Branches</h3>
+                            <h3 class="text-2xl font-black text-ink">Company Branches</h3>
                             <p class="text-slate-500 text-sm mt-1 font-medium">Manage office locations and radius</p>
                         </div>
-                        <button (click)="addBranch()" class="w-12 h-12 bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
+                        <button (click)="addBranch()" class="w-12 h-12 bg-success-tint hover:bg-success/90 text-success-ink hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
                             <span class="material-symbols-outlined text-2xl">add_location_alt</span>
                         </button>
                     </div>
@@ -342,7 +342,7 @@
                                 <span class="font-bold text-slate-700 block">{{branch.branch_name}}</span>
                                 <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">{{branch.address || 'No Address'}}</span>
                             </div>
-                            <button (click)="deleteBranch(branch.id)" class="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                            <button (click)="deleteBranch(branch.id)" class="w-8 h-8 rounded-full bg-danger-tint text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">
                                 <span class="material-symbols-outlined text-[18px]">delete</span>
                             </button>
                         </div>
@@ -357,10 +357,10 @@
         <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 flex flex-col h-[500px]">
             <div class="flex items-center justify-between mb-8">
                 <div>
-                    <h3 class="text-2xl font-black text-slate-900">Leave Configurations</h3>
+                    <h3 class="text-2xl font-black text-ink">Leave Configurations</h3>
                     <p class="text-slate-500 text-sm mt-1 font-medium">Configure allowed annual leave days for employee categories</p>
                 </div>
-                <button (click)="addLeaveType()" class="w-12 h-12 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
+                <button (click)="addLeaveType()" class="w-12 h-12 bg-primary-tint hover:bg-primary text-primary-hover hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
                     <span class="material-symbols-outlined text-2xl">add</span>
                 </button>
             </div>
@@ -368,7 +368,7 @@
             <div class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
                 <div *ngFor="let leave of leaveTypes" class="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-sm transition-all duration-300">
                     <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-100 to-indigo-100 flex items-center justify-center text-pink-600">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-tint to-primary-tint flex items-center justify-center text-primary-hover">
                             <span class="material-symbols-outlined text-xl">event_busy</span>
                         </div>
                         <div>
@@ -376,7 +376,7 @@
                             <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">{{leave.total_allowed}} Allowed Days</span>
                         </div>
                     </div>
-                    <button (click)="deleteLeaveType(leave.id)" class="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                    <button (click)="deleteLeaveType(leave.id)" class="w-8 h-8 rounded-full bg-danger-tint text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">
                         <span class="material-symbols-outlined text-[18px]">delete</span>
                     </button>
                 </div>
@@ -391,10 +391,10 @@
             <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 flex flex-col h-[500px]">
                 <div class="flex items-center justify-between mb-8">
                     <div>
-                        <h3 class="text-2xl font-black text-slate-900">User Roles</h3>
+                        <h3 class="text-2xl font-black text-ink">User Roles</h3>
                         <p class="text-slate-500 text-sm mt-1 font-medium">Control the access and system permissions</p>
                     </div>
-                    <button (click)="addRole()" class="w-12 h-12 bg-teal-50 hover:bg-teal-600 text-teal-600 hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
+                    <button (click)="addRole()" class="w-12 h-12 bg-primary-tint hover:bg-primary text-primary-hover hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
                         <span class="material-symbols-outlined text-2xl">add</span>
                     </button>
                 </div>
@@ -402,7 +402,7 @@
                 <div class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
                     <div *ngFor="let role of roles" class="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-sm transition-all duration-300">
                         <span class="font-bold text-slate-700">{{role.role_name}}</span>
-                        <button (click)="deleteRole(role.id)" class="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                        <button (click)="deleteRole(role.id)" class="w-8 h-8 rounded-full bg-danger-tint text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">
                             <span class="material-symbols-outlined text-[18px]">delete</span>
                         </button>
                     </div>
@@ -413,10 +413,10 @@
             <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40 flex flex-col h-[500px]">
                 <div class="flex items-center justify-between mb-8">
                     <div>
-                        <h3 class="text-2xl font-black text-slate-900">System Users</h3>
+                        <h3 class="text-2xl font-black text-ink">System Users</h3>
                         <p class="text-slate-500 text-sm mt-1 font-medium">Manage user login access accounts</p>
                     </div>
-                    <button (click)="addUser()" class="w-12 h-12 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
+                    <button (click)="addUser()" class="w-12 h-12 bg-primary-tint hover:bg-primary text-primary-hover hover:text-white rounded-2xl transition-all duration-300 flex items-center justify-center hover:shadow-lg">
                         <span class="material-symbols-outlined text-2xl">person_add</span>
                     </button>
                 </div>
@@ -425,9 +425,9 @@
                     <div *ngFor="let user of users" class="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-sm transition-all duration-300">
                         <div>
                             <span class="font-bold text-slate-700 block">{{user.username}}</span>
-                            <span class="text-xs font-black uppercase tracking-wider text-indigo-600">{{user.role_name}}</span>
+                            <span class="text-xs font-black uppercase tracking-wider text-primary-hover">{{user.role_name}}</span>
                         </div>
-                        <button (click)="deleteUser(user.id)" class="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                        <button (click)="deleteUser(user.id)" class="w-8 h-8 rounded-full bg-danger-tint text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">
                             <span class="material-symbols-outlined text-[18px]">delete</span>
                         </button>
                     </div>
@@ -441,12 +441,12 @@
         <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-10 shadow-xl shadow-slate-200/40">
             <div class="flex items-start justify-between gap-6 mb-8 flex-col sm:flex-row">
                 <div>
-                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Access Control (RBAC)</h3>
+                    <h3 class="text-2xl font-black text-ink tracking-tight">Access Control (RBAC)</h3>
                     <p class="text-slate-500 text-sm mt-1 font-medium">Select a role to configure which screens and modules users can access.</p>
                 </div>
                 <div class="w-full sm:w-64">
-                    <label class="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Target Role</label>
-                    <select (change)="onRoleChange($any($event.target).value)" class="w-full bg-white/50 border border-slate-200 rounded-2xl px-4 py-3.5 focus:ring-4 focus:ring-indigo-500/10 transition-all font-bold outline-none cursor-pointer">
+                    <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2 pl-1">Target Role</label>
+                    <select (change)="onRoleChange($any($event.target).value)" class="w-full bg-white/50 border border-slate-200 rounded-2xl px-4 py-3.5 focus:ring-4 focus:ring-primary/10 transition-all font-bold outline-none cursor-pointer">
                         <option value="">-- Choose a Role --</option>
                         <option *ngFor="let role of roles" [value]="role.id">{{ role.role_name }}</option>
                     </select>
@@ -455,14 +455,14 @@
 
             <!-- Screen Authorization Toggles -->
             <div *ngIf="selectedRoleId" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-[fade-in_0.3s_ease-out]">
-                <div *ngFor="let screen of availableScreens" class="p-6 bg-white border border-slate-100 rounded-2xl flex items-center justify-between hover:border-indigo-100 transition-all shadow-sm">
+                <div *ngFor="let screen of availableScreens" class="p-6 bg-white border border-slate-100 rounded-2xl flex items-center justify-between hover:border-primary/20 transition-all shadow-sm">
                     <div>
-                        <p class="text-sm font-black text-slate-800 tracking-tight">{{ screen }}</p>
+                        <p class="text-sm font-black text-ink tracking-tight">{{ screen }}</p>
                         <p class="text-xs text-slate-500 font-medium mt-0.5">Access permissions for {{ screen }}</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
                         <input type="checkbox" [checked]="isScreenChecked(screen)" (change)="togglePermission(screen, $event)" class="sr-only peer">
-                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                 </div>
             </div>

@@ -12,10 +12,11 @@ async function seedCompany() {
         }
 
         await db.query(
-            "INSERT INTO companies (id, name, contact_email) VALUES (1, 'PulseHR Solutions Inc.', 'admin@pulsehr.example.com')"
+            "INSERT INTO companies (id, name, workspace_code, contact_email) VALUES (1, 'PulseHR Solutions Inc.', 'ORG-001', 'admin@pulsehr.example.com')"
         );
 
         console.log('✅ Default company created with ID 1!');
+        console.log('   Organisation code: ORG-001');
         process.exit(0);
     } catch (error) {
         console.error('❌ Seed failed:', error.message);

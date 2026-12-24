@@ -6,6 +6,7 @@ import 'leaves_screen.dart';
 import 'payslips_screen.dart';
 import 'history_screen.dart';
 import 'profile_screen.dart';
+import '../theme/workora_colors.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -18,8 +19,6 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dashboard'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -36,7 +35,7 @@ class DashboardScreen extends StatelessWidget {
               elevation: 4,
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: Colors.indigo,
+                  backgroundColor: WorkoraColors.primary,
                   child: Text(user?['username']?[0].toUpperCase() ?? 'U', style: const TextStyle(color: Colors.white)),
                 ),
                 title: Text('Welcome, ${user?['username'] ?? 'User'}', style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -54,7 +53,7 @@ class DashboardScreen extends StatelessWidget {
                   child: _AttendanceCard(
                     title: 'Check-In',
                     icon: Icons.login,
-                    color: Colors.green,
+                    color: WorkoraColors.success,
                     onTap: () async {
                       final error = await Provider.of<AttendanceProvider>(context, listen: false).checkIn(user?['id'], 1); // Mock branch 1
                       if (error != null && context.mounted) {
@@ -68,7 +67,7 @@ class DashboardScreen extends StatelessWidget {
                   child: _AttendanceCard(
                     title: 'Check-Out',
                     icon: Icons.logout,
-                    color: Colors.red,
+                    color: WorkoraColors.danger,
                     onTap: () async {
                       final error = await Provider.of<AttendanceProvider>(context, listen: false).checkOut(user?['id']);
                       if (error != null && context.mounted) {
@@ -97,25 +96,25 @@ class DashboardScreen extends StatelessWidget {
                 _ActionTile(
                   title: 'Leave Request',
                   icon: Icons.calendar_today,
-                  color: Colors.blue,
+                  color: WorkoraColors.info,
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LeavesScreen())),
                 ),
                 _ActionTile(
                   title: 'Payslips',
                   icon: Icons.payments,
-                  color: Colors.orange,
+                  color: WorkoraColors.warning,
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PayslipsScreen())),
                 ),
                 _ActionTile(
                   title: 'History',
                   icon: Icons.history,
-                  color: Colors.purple,
+                  color: WorkoraColors.sky,
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
                 ),
                 _ActionTile(
                   title: 'Profile',
                   icon: Icons.person,
-                  color: Colors.teal,
+                  color: WorkoraColors.teal,
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen())),
                 ),
               ],
@@ -140,7 +139,7 @@ class _AttendanceCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Card(
-        color: color.withOpacity(0.1),
+        color: color.withAlpha(26),
         shape: RoundedRectangleBorder(side: BorderSide(color: color), borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),

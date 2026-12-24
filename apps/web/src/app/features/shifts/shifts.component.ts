@@ -133,15 +133,15 @@ export class ShiftsComponent implements OnInit {
     const shiftOptions = shiftsRes.data.map((s: any) => `<option value="${s.id}">${s.shift_name} (${s.start_time.substring(0, 5)})</option>`).join('');
 
     Swal.fire({
-      title: '<div class="text-2xl font-black text-slate-800 tracking-tight">Edit Assignment</div>',
+      title: '<div class="text-2xl font-black text-ink tracking-tight">Edit Assignment</div>',
       html: `
         <div class="text-left space-y-4 py-4">
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Employee</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Employee</label>
             <input type="text" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-sm font-bold text-slate-500 cursor-not-allowed" value="${shift.name}" disabled>
           </div>
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Select Shift</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Select Shift</label>
             <select id="edit-shift-id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all">
               ${shiftOptions}
             </select>
@@ -177,14 +177,14 @@ export class ShiftsComponent implements OnInit {
 
     const Swal = (await import('sweetalert2')).default;
     Swal.fire({
-      title: '<div class="text-2xl font-black text-slate-800 tracking-tight">Unassign Shift</div>',
+      title: '<div class="text-2xl font-black text-ink tracking-tight">Unassign Shift</div>',
       text: `Are you sure you want to remove the shift for ${shift.name}?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'Yes, Unassign',
       cancelButtonText: 'Cancel',
       customClass: {
-        confirmButton: 'bg-red-600 text-white px-6 py-2 rounded-lg font-bold',
+        confirmButton: 'bg-danger text-white px-6 py-2 rounded-lg font-bold',
         cancelButton: 'bg-slate-100 text-slate-600 px-6 py-2 rounded-lg font-bold'
       }
     }).then((result) => {
@@ -222,31 +222,31 @@ export class ShiftsComponent implements OnInit {
       title: 'Create New Shift',
       customClass: {
         popup: 'rounded-3xl border-none shadow-2xl p-0 overflow-hidden',
-        title: 'text-2xl font-black pt-8 pb-2 text-slate-900',
-        confirmButton: 'bg-primary hover:bg-primary/95 text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/25 mb-8',
+        title: 'text-2xl font-black pt-8 pb-2 text-ink',
+        confirmButton: 'bg-primary hover:bg-primary-hover text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/25 mb-8',
         cancelButton: 'bg-slate-100 hover:bg-slate-200 text-slate-600 px-8 py-3 rounded-xl font-bold text-sm mb-8'
       },
       buttonsStyling: false,
       html: `
         <div class="px-8 py-4 text-left space-y-4">
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Shift Name</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Shift Name</label>
             <input id="shift-name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all" placeholder="e.g. Morning Shift">
           </div>
           
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Start Time</label>
+              <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Start Time</label>
               <input id="start-time" type="time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all">
             </div>
             <div>
-              <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">End Time</label>
+              <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">End Time</label>
               <input id="end-time" type="time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all">
             </div>
           </div>
 
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Grace Minutes</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Grace Minutes</label>
             <input id="grace-minutes" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all" value="15">
           </div>
         </div>
@@ -304,22 +304,22 @@ export class ShiftsComponent implements OnInit {
       title: 'Assign Shift',
       customClass: {
         popup: 'rounded-3xl border-none shadow-2xl p-0 overflow-hidden',
-        title: 'text-2xl font-black pt-8 pb-2 text-slate-900',
-        confirmButton: 'bg-primary hover:bg-primary/95 text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/25 mb-8',
+        title: 'text-2xl font-black pt-8 pb-2 text-ink',
+        confirmButton: 'bg-primary hover:bg-primary-hover text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/25 mb-8',
         cancelButton: 'bg-slate-100 hover:bg-slate-200 text-slate-600 px-8 py-3 rounded-xl font-bold text-sm mb-8'
       },
       buttonsStyling: false,
       html: `
         <div class="px-8 py-4 text-left space-y-4">
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Select Employee</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Select Employee</label>
             <select id="emp-id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer">
               ${empOptions}
             </select>
           </div>
           
           <div>
-            <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Select Shift</label>
+            <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Select Shift</label>
             <select id="shift-id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer">
               ${shiftOptions}
             </select>
@@ -327,11 +327,11 @@ export class ShiftsComponent implements OnInit {
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Effective From</label>
+              <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Effective From</label>
               <input id="start-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all" value="${new Date().toISOString().split('T')[0]}">
             </div>
             <div>
-              <label class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5 block">Effective To (Optional)</label>
+              <label class="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-1.5 block">Effective To (Optional)</label>
               <input id="end-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-primary/10 transition-all">
             </div>
           </div>

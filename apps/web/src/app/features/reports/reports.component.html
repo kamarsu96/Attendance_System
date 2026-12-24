@@ -1,11 +1,11 @@
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
     <div class="flex flex-col gap-1">
-        <h1 class="text-slate-900 text-3xl font-black tracking-tight">Analytics & Reports</h1>
+        <h1 class="text-ink text-3xl font-black tracking-tight">Analytics & Reports</h1>
         <p class="text-slate-500">Comprehensive organizational performance metrics and data exports.</p>
     </div>
     <div class="flex gap-3">
         <button
-            class="flex items-center justify-center gap-2 rounded-lg h-11 px-6 bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+            class="flex items-center justify-center gap-2 rounded-lg h-11 px-6 bg-primary text-white font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/20">
             <span class="material-symbols-outlined text-xl">ios_share</span>
             <span>Export All Data</span>
         </button>
@@ -15,12 +15,12 @@
 <!-- Tabs Navigation -->
 <div class="border-b border-primary/10 mb-8">
     <div class="flex gap-8">
-        <a class="border-b-2 border-primary text-primary pb-4 font-bold text-sm tracking-wide" href="javascript:void(0)">OVERVIEW</a>
-        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors"
+        <a class="border-b-2 border-primary text-primary-hover pb-4 font-bold text-sm tracking-wide" href="javascript:void(0)">OVERVIEW</a>
+        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary-hover pb-4 font-bold text-sm tracking-wide transition-colors"
             href="javascript:void(0)">SCHEDULED</a>
-        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors"
+        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary-hover pb-4 font-bold text-sm tracking-wide transition-colors"
             href="javascript:void(0)">CUSTOM BUILDER</a>
-        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary pb-4 font-bold text-sm tracking-wide transition-colors"
+        <a class="border-b-2 border-transparent text-slate-500 hover:text-primary-hover pb-4 font-bold text-sm tracking-wide transition-colors"
             href="javascript:void(0)">ARCHIVE</a>
     </div>
 </div>
@@ -31,42 +31,42 @@
         <div class="flex justify-between items-start mb-4">
             <div class="p-2 rounded-lg"
                 [ngClass]="{
-                    'bg-green-100 text-green-600': kpi.color === 'green',
-                    'bg-blue-100 text-blue-600': kpi.color === 'blue',
-                    'bg-orange-100 text-orange-600': kpi.color === 'orange',
-                    'bg-purple-100 text-purple-600': kpi.color === 'purple'
+                    'bg-success-tint text-success-ink': kpi.color === 'green',
+                    'bg-info-tint text-info-ink': kpi.color === 'blue',
+                    'bg-warning-tint text-warning-ink': kpi.color === 'orange',
+                    'bg-primary-tint text-primary-hover': kpi.color === 'purple'
                 }">
                 <span class="material-symbols-outlined">{{kpi.icon}}</span>
             </div>
             <span class="text-xs font-bold px-2 py-1 rounded-full"
                 [ngClass]="{
-                    'text-green-500 bg-green-500/10': kpi.trend.startsWith('+'),
-                    'text-red-500 bg-red-500/10': kpi.trend.startsWith('-'),
-                    'text-blue-500 bg-blue-500/10': kpi.trend === 'Steady'
+                    'text-success bg-success/10': kpi.trend.startsWith('+'),
+                    'text-danger bg-danger/10': kpi.trend.startsWith('-'),
+                    'text-info bg-info/10': kpi.trend === 'Steady'
                 }">{{kpi.trend}}</span>
         </div>
         <p class="text-slate-500 text-sm font-medium">{{kpi.label}}</p>
-        <h3 class="text-2xl font-black mt-1 text-slate-900">{{kpi.value}}</h3>
+        <h3 class="text-2xl font-black mt-1 text-ink">{{kpi.value}}</h3>
     </div>
 </div>
 
 <!-- Report Grid Section -->
 <div class="flex flex-col gap-6 mb-8">
-    <h2 class="text-slate-900 text-xl font-bold">Report Categories</h2>
+    <h2 class="text-ink text-xl font-bold">Report Categories</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div *ngFor="let cat of categories" class="bg-white rounded-xl border border-primary/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
             <div class="p-6 flex flex-col md:flex-row gap-6">
                 <div class="w-full md:w-32 h-32 bg-primary/5 rounded-lg flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-primary text-5xl">{{cat.icon}}</span>
+                    <span class="material-symbols-outlined text-primary-hover text-5xl">{{cat.icon}}</span>
                 </div>
                 <div class="flex-1 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">{{cat.title}}</h3>
+                        <h3 class="text-lg font-bold text-ink">{{cat.title}}</h3>
                         <p class="text-slate-500 text-sm mt-1">{{cat.description}}</p>
                     </div>
                     <div class="flex gap-2 mt-4">
                         <button
-                            class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+                            class="flex-1 md:flex-none px-4 py-2 bg-primary/10 text-primary-hover rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
                             <span class="material-symbols-outlined text-sm">description</span> View Report
                         </button>
                         <button
@@ -89,8 +89,8 @@
 <!-- Recent Exports Table -->
 <div class="bg-white rounded-xl border border-primary/5 overflow-hidden shadow-sm">
     <div class="px-6 py-4 border-b border-primary/10 flex justify-between items-center">
-        <h3 class="text-lg font-bold text-slate-900">Recent Generated Reports</h3>
-        <button class="text-primary text-sm font-bold hover:underline">View All Exports</button>
+        <h3 class="text-lg font-bold text-ink">Recent Generated Reports</h3>
+        <button class="text-primary-hover text-sm font-bold hover:underline">View All Exports</button>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full text-left">
@@ -105,17 +105,17 @@
             </thead>
             <tbody class="divide-y divide-primary/10">
                 <tr *ngFor="let report of recentExports" class="hover:bg-primary/5 transition-colors">
-                    <td class="px-6 py-4 font-medium text-slate-900">{{report.name}}</td>
+                    <td class="px-6 py-4 font-medium text-ink">{{report.name}}</td>
                     <td class="px-6 py-4">
                         <span class="px-2 py-0.5 rounded text-xs font-bold uppercase"
-                            [ngClass]="report.format === 'PDF' ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'">
+                            [ngClass]="report.format === 'PDF' ? 'bg-danger-tint text-danger-ink' : 'bg-success-tint text-success-ink'">
                             {{report.format}}
                         </span>
                     </td>
                     <td class="px-6 py-4 text-slate-500 text-sm">{{report.date}}</td>
                     <td class="px-6 py-4 text-slate-500 text-sm">{{report.size}}</td>
                     <td class="px-6 py-4 text-right">
-                        <button class="text-primary p-1 hover:bg-primary hover:text-white rounded transition-colors">
+                        <button class="text-primary-hover p-1 hover:bg-primary hover:text-white rounded transition-colors">
                             <span class="material-symbols-outlined">download</span>
                         </button>
                     </td>

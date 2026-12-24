@@ -1,11 +1,11 @@
 <header class="bg-white border-b border-slate-200 px-8 py-6 -mx-8 -mt-8 mb-8 sticky top-0 z-10">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h2 class="text-3xl font-black tracking-tight text-slate-900">Notification Center</h2>
+            <h2 class="text-3xl font-black tracking-tight text-ink">Notification Center</h2>
             <p class="text-slate-500 text-sm mt-1">Manage and respond to system-wide alerts and requests.</p>
         </div>
         <button
-            class="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-all">
+            class="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary-hover rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-all">
             <span class="material-symbols-outlined text-[20px]">done_all</span>
             Mark all as read
         </button>
@@ -13,21 +13,21 @@
     <!-- Search and Filters -->
     <div class="mt-8 flex flex-col lg:flex-row gap-6">
         <div class="flex-1 relative">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">search</span>
             <input
-                class="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-slate-900 focus:ring-2 focus:ring-primary/50 transition-all outline-none"
+                class="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-ink focus:ring-2 focus:ring-primary/50 transition-all outline-none"
                 placeholder="Search notifications, employees, or events..." type="text" />
         </div>
         <div class="flex items-center border-b border-slate-100 gap-1 overflow-x-auto">
-            <button class="px-6 py-3 text-sm font-bold text-primary border-b-2 border-primary whitespace-nowrap">All</button>
+            <button class="px-6 py-3 text-sm font-bold text-primary-hover border-b-2 border-primary whitespace-nowrap">All</button>
             <button
-                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Unread</button>
+                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary-hover transition-colors whitespace-nowrap">Unread</button>
             <button
-                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">System</button>
+                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary-hover transition-colors whitespace-nowrap">System</button>
             <button
-                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Leaves</button>
+                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary-hover transition-colors whitespace-nowrap">Leaves</button>
             <button
-                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary transition-colors whitespace-nowrap">Payroll</button>
+                class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-primary-hover transition-colors whitespace-nowrap">Payroll</button>
         </div>
     </div>
 </header>
@@ -36,16 +36,16 @@
 <div class="max-w-5xl mx-auto space-y-4 pb-20">
     <div *ngFor="let note of notifications" 
          class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex items-start gap-5 group relative transition-all hover:border-primary/20"
-         [ngClass]="{'border-l-4 border-l-primary': note.unread, 'border-l-4 border-amber-500': note.type === 'system' && !note.unread}">
+         [ngClass]="{'border-l-4 border-l-primary': note.unread, 'border-l-4 border-warning': note.type === 'system' && !note.unread}">
         
         <div *ngIf="note.unread" class="absolute right-4 top-4 w-2.5 h-2.5 bg-primary rounded-full"></div>
         
         <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
             [ngClass]="{
-                'bg-primary/10 text-primary': note.color === 'primary',
-                'bg-emerald-100 text-emerald-600': note.color === 'emerald',
-                'bg-amber-100 text-amber-600': note.color === 'amber',
-                'bg-blue-100 text-blue-600': note.color === 'blue'
+                'bg-primary/10 text-primary-hover': note.color === 'primary',
+                'bg-success-tint text-success-ink': note.color === 'emerald',
+                'bg-warning-tint text-warning-ink': note.color === 'amber',
+                'bg-info-tint text-info-ink': note.color === 'blue'
             }">
             <span class="material-symbols-outlined">{{note.icon}}</span>
         </div>
@@ -53,14 +53,14 @@
         <div class="flex-1">
             <div class="flex justify-between items-start">
                 <div>
-                    <h3 class="font-bold text-slate-900">{{note.title}}</h3>
+                    <h3 class="font-bold text-ink">{{note.title}}</h3>
                     <p class="text-sm text-slate-500 mt-1 line-clamp-2">{{note.description}}</p>
                 </div>
-                <span class="text-xs font-medium text-slate-400 whitespace-nowrap ml-4">{{note.time}}</span>
+                <span class="text-xs font-medium text-slate-500 whitespace-nowrap ml-4">{{note.time}}</span>
             </div>
             
             <div class="mt-4 flex gap-3" *ngIf="note.type === 'leave'">
-                <button class="px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors">Approve</button>
+                <button class="px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary-hover transition-colors">Approve</button>
                 <button class="px-4 py-1.5 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors">Reject</button>
             </div>
             
@@ -74,7 +74,7 @@
 
     <!-- Load More -->
     <div class="flex justify-center pt-4">
-        <button class="flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-primary transition-colors">
+        <button class="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-primary-hover transition-colors">
             <span>Show older notifications</span>
             <span class="material-symbols-outlined text-[18px]">expand_more</span>
         </button>

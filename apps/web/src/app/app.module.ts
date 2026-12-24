@@ -14,6 +14,7 @@ import { AngularFireMessagingModule } from '@angular/fire/compat/messaging';
 import { environment } from '../environments/environment';
 
 import { LoginComponent } from './features/auth/login.component';
+import { LoginBrandComponent } from './features/auth/login-brand.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { LayoutComponent } from './core/components/layout/layout.component';
 import { EmployeesComponent } from './features/employees/employees.component';
@@ -33,6 +34,7 @@ import { ZohoFeatureComponent } from './features/zoho-feature/zoho-feature.compo
   declarations: [
     AppComponent,
     LoginComponent,
+    LoginBrandComponent,
     DashboardComponent,
     LayoutComponent,
     EmployeesComponent,

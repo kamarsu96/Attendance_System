@@ -1,6 +1,6 @@
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
     <div>
-        <h3 class="text-3xl font-black text-slate-900 tracking-tight">Daily Attendance</h3>
+        <h3 class="text-3xl font-black text-ink tracking-tight">Daily Attendance</h3>
         <p class="text-slate-500 mt-1 font-medium">Real-time monitoring of workplace attendance records.</p>
     </div>
     <div class="flex items-center gap-3">
@@ -23,15 +23,15 @@
         <label class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Date Range</label>
         <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-primary/10 cursor-pointer hover:border-primary/30 transition-colors"
             (click)="toggleDateDropdown(); $event.stopPropagation()">
-            <span class="material-symbols-outlined text-primary text-sm">calendar_today</span>
-            <span class="flex-1 text-sm font-semibold text-slate-900 select-none">{{selectedDate}}</span>
-            <span class="material-symbols-outlined text-slate-400 text-sm transition-transform" [class.rotate-180]="isDateDropdownOpen">expand_more</span>
+            <span class="material-symbols-outlined text-primary-hover text-sm">calendar_today</span>
+            <span class="flex-1 text-sm font-semibold text-ink select-none">{{selectedDate}}</span>
+            <span class="material-symbols-outlined text-slate-500 text-sm transition-transform" [class.rotate-180]="isDateDropdownOpen">expand_more</span>
         </div>
         <!-- Custom Dropdown Menu -->
         <div *ngIf="isDateDropdownOpen" class="absolute top-[105%] left-0 w-full bg-white rounded-lg border border-primary/10 shadow-xl z-50 py-1 origin-top animate-fade-in-down">
             <button *ngFor="let opt of dateOptions" (click)="selectDate(opt); $event.stopPropagation()"
                 class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-primary/5 transition-colors"
-                [class.text-primary]="selectedDate === opt"
+                [class.text-primary-hover]="selectedDate === opt"
                 [class.bg-primary]="selectedDate === opt"
                 [class.bg-opacity-5]="selectedDate === opt"
                 [class.text-slate-700]="selectedDate !== opt">
@@ -44,15 +44,15 @@
         <label class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Department</label>
         <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-primary/10 cursor-pointer hover:border-primary/30 transition-colors"
             (click)="toggleDeptDropdown(); $event.stopPropagation()">
-            <span class="material-symbols-outlined text-primary text-sm">lan</span>
-            <span class="flex-1 text-sm font-semibold text-slate-900 select-none">{{selectedDept}}</span>
-            <span class="material-symbols-outlined text-slate-400 text-sm transition-transform" [class.rotate-180]="isDeptDropdownOpen">expand_more</span>
+            <span class="material-symbols-outlined text-primary-hover text-sm">lan</span>
+            <span class="flex-1 text-sm font-semibold text-ink select-none">{{selectedDept}}</span>
+            <span class="material-symbols-outlined text-slate-500 text-sm transition-transform" [class.rotate-180]="isDeptDropdownOpen">expand_more</span>
         </div>
         <!-- Custom Dropdown Menu -->
         <div *ngIf="isDeptDropdownOpen" class="absolute top-[105%] left-0 w-full bg-white rounded-lg border border-primary/10 shadow-xl z-50 py-1 origin-top animate-fade-in-down">
             <button *ngFor="let opt of deptOptions" (click)="selectDept(opt); $event.stopPropagation()"
                 class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-primary/5 transition-colors flex items-center justify-between"
-                [class.text-primary]="selectedDept === opt"
+                [class.text-primary-hover]="selectedDept === opt"
                 [class.bg-primary]="selectedDept === opt"
                 [class.bg-opacity-5]="selectedDept === opt"
                 [class.text-slate-700]="selectedDept !== opt">
@@ -66,15 +66,15 @@
         <label class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Branch</label>
         <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-primary/10 cursor-pointer hover:border-primary/30 transition-colors"
             (click)="toggleBranchDropdown(); $event.stopPropagation()">
-            <span class="material-symbols-outlined text-primary text-sm">location_on</span>
-            <span class="flex-1 text-sm font-semibold text-slate-900 select-none">{{selectedBranch}}</span>
-            <span class="material-symbols-outlined text-slate-400 text-sm transition-transform" [class.rotate-180]="isBranchDropdownOpen">expand_more</span>
+            <span class="material-symbols-outlined text-primary-hover text-sm">location_on</span>
+            <span class="flex-1 text-sm font-semibold text-ink select-none">{{selectedBranch}}</span>
+            <span class="material-symbols-outlined text-slate-500 text-sm transition-transform" [class.rotate-180]="isBranchDropdownOpen">expand_more</span>
         </div>
         <!-- Custom Dropdown Menu -->
         <div *ngIf="isBranchDropdownOpen" class="absolute top-[105%] left-0 w-full bg-white rounded-lg border border-primary/10 shadow-xl z-50 py-1 origin-top animate-fade-in-down">
             <button *ngFor="let opt of branchOptions" (click)="selectBranch(opt); $event.stopPropagation()"
                 class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-primary/5 transition-colors flex items-center justify-between"
-                [class.text-primary]="selectedBranch === opt"
+                [class.text-primary-hover]="selectedBranch === opt"
                 [class.bg-primary]="selectedBranch === opt"
                 [class.bg-opacity-5]="selectedBranch === opt"
                 [class.text-slate-700]="selectedBranch !== opt">
@@ -85,7 +85,7 @@
     </div>
     <div class="flex items-end">
         <button (click)="applyFilters()"
-            class="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white text-sm font-bold transition-all border border-primary/20">
+            class="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary-hover hover:bg-primary hover:text-white text-sm font-bold transition-all border border-primary/20">
             <span class="material-symbols-outlined text-sm">filter_alt</span>
             Apply Filters
         </button>
@@ -95,12 +95,12 @@
 <!-- Stats -->
 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
     <div *ngFor="let stat of stats" class="bg-white p-6 rounded-xl border border-primary/10 shadow-sm flex items-center gap-4"
-        [ngClass]="{'bg-primary text-white border-primary shadow-lg shadow-primary/20': stat.color === 'primary'}">
+        [ngClass]="{'!bg-primary text-white !border-primary shadow-lg shadow-primary/20': stat.color === 'primary'}">
         <div class="size-12 rounded-xl flex items-center justify-center"
             [ngClass]="{
-                'bg-emerald-100 text-emerald-600': stat.color === 'emerald',
-                'bg-amber-100 text-amber-600': stat.color === 'amber',
-                'bg-rose-100 text-rose-600': stat.color === 'rose',
+                'bg-success-tint text-success-ink': stat.color === 'emerald',
+                'bg-warning-tint text-warning-ink': stat.color === 'amber',
+                'bg-danger-tint text-danger-ink': stat.color === 'rose',
                 'bg-white/20 text-white': stat.color === 'primary'
             }">
             <span class="material-symbols-outlined text-3xl">{{stat.icon}}</span>
@@ -131,11 +131,11 @@
                 <tr *ngFor="let record of paginatedRecords" class="hover:bg-primary/[0.01] transition-colors">
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="flex items-center gap-3">
-                            <div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center font-bold text-primary">
+                            <div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center font-bold text-primary-hover">
                                 {{record.initials}}
                             </div>
                             <div>
-                                <p class="text-sm font-bold text-slate-800 leading-none">{{record.name}}</p>
+                                <p class="text-sm font-bold text-ink leading-none">{{record.name}}</p>
                                 <p class="text-xs text-slate-500 font-medium mt-1">{{record.role}}</p>
                             </div>
                         </div>
@@ -145,28 +145,28 @@
                             class="text-sm font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">{{record.dept}}</span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <p class="text-sm font-bold text-slate-800">{{record.checkIn}}</p>
+                        <p class="text-sm font-bold text-ink">{{record.checkIn}}</p>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-slate-400">{{record.checkOut}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">{{record.checkOut}}</td>
                     <td class="px-6 py-4 whitespace-nowrap">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
                             [ngClass]="{
-                                'bg-emerald-100 text-emerald-700': record.status === 'On Time',
-                                'bg-amber-100 text-amber-700': record.status === 'Late',
-                                'bg-rose-100 text-rose-700': record.status === 'Absent'
+                                'bg-success-tint text-success-ink': record.status === 'On Time',
+                                'bg-warning-tint text-warning-ink': record.status === 'Late',
+                                'bg-danger-tint text-danger-ink': record.status === 'Absent'
                             }">
                             <span class="size-1.5 rounded-full"
                                 [ngClass]="{
-                                    'bg-emerald-500': record.status === 'On Time',
-                                    'bg-amber-500': record.status === 'Late',
-                                    'bg-rose-500': record.status === 'Absent'
+                                    'bg-success': record.status === 'On Time',
+                                    'bg-warning': record.status === 'Late',
+                                    'bg-danger': record.status === 'Absent'
                                 }"></span>
                             {{record.status}}
                         </span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors cursor-pointer">edit</button>
-                        <button class="material-symbols-outlined text-slate-400 hover:text-red-500 transition-colors ml-2 cursor-pointer">delete</button>
+                        <button class="material-symbols-outlined text-slate-500 hover:text-primary-hover transition-colors cursor-pointer">edit</button>
+                        <button class="material-symbols-outlined text-slate-500 hover:text-danger transition-colors ml-2 cursor-pointer">delete</button>
                     </td>
                 </tr>
             </tbody>
@@ -175,13 +175,13 @@
     <!-- Pagination -->
     <div class="px-6 py-4 bg-primary/[0.01] flex items-center justify-between border-t border-primary/10">
         <p class="text-sm font-medium text-slate-500">
-            Showing <span class="font-bold text-slate-800">{{ totalRecords ? (currentPage - 1) * pageSize + 1 : 0 }}</span> to 
-            <span class="font-bold text-slate-800">{{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }}</span> of 
-            <span class="font-bold text-slate-800">{{totalRecords}}</span> records
+            Showing <span class="font-bold text-ink">{{ totalRecords ? (currentPage - 1) * pageSize + 1 : 0 }}</span> to 
+            <span class="font-bold text-ink">{{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }}</span> of 
+            <span class="font-bold text-ink">{{totalRecords}}</span> records
         </p>
         <div class="flex gap-2">
             <button (click)="setPage(currentPage - 1)" [disabled]="currentPage === 1"
-                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-400 hover:text-primary transition-colors disabled:opacity-50">
+                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-500 hover:text-primary-hover transition-colors disabled:opacity-50">
                 <span class="material-symbols-outlined text-lg">chevron_left</span>
             </button>
             
@@ -192,7 +192,7 @@
             </button>
 
             <button (click)="setPage(currentPage + 1)" [disabled]="currentPage === totalPages"
-                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-400 hover:text-primary transition-colors disabled:opacity-50">
+                class="size-8 rounded border border-primary/10 bg-white flex items-center justify-center text-slate-500 hover:text-primary-hover transition-colors disabled:opacity-50">
                 <span class="material-symbols-outlined text-lg">chevron_right</span>
             </button>
         </div>

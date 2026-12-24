@@ -5,6 +5,7 @@ import 'providers/auth_provider.dart';
 import 'providers/attendance_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'theme/workora_colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,10 +34,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Smart Attendance',
-      theme: ThemeData(
-        primarySwatch: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: workoraTheme,
       home: Consumer<AuthProvider>(
         builder: (ctx, auth, _) {
           return FutureBuilder(

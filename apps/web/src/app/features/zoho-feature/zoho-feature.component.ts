@@ -8,11 +8,11 @@ import { Router } from '@angular/router';
       <!-- Title Header Card -->
       <div class="bg-white/60 backdrop-blur-xl border border-white/40 shadow-xl shadow-slate-200/50 rounded-3xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
-          <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 tracking-tight">{{ title }}</h2>
+          <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-hover tracking-tight">{{ title }}</h2>
           <p class="text-slate-500 font-medium mt-1 text-sm">{{ subtitle }}</p>
         </div>
         <div class="flex gap-3">
-          <button (click)="createAction()" class="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl text-sm font-bold shadow-lg shadow-indigo-500/30 transition-all hover:shadow-xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 border border-white/20 active:translate-y-0">
+          <button (click)="createAction()" class="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-primary to-primary-hover hover:from-primary-hover hover:to-primary-hover text-white rounded-2xl text-sm font-bold shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 border border-white/20 active:translate-y-0">
             <span class="material-symbols-outlined text-xl">add</span>
             {{ actionLabel }}
           </button>
@@ -23,20 +23,20 @@ import { Router } from '@angular/router';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div *ngFor="let stat of stats" class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-6 shadow-xl shadow-slate-200/40 relative overflow-hidden flex flex-col justify-between">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-50 text-indigo-600 border border-indigo-100/50">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-primary-tint text-primary-hover border border-primary/20">
               <span class="material-symbols-outlined text-2xl">{{ stat.icon }}</span>
             </div>
-            <span *ngIf="stat.trend" class="text-xs font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-100/50">{{ stat.trend }}</span>
+            <span *ngIf="stat.trend" class="text-xs font-black text-success-ink bg-success-tint px-2.5 py-1 rounded-xl border border-success/20">{{ stat.trend }}</span>
           </div>
-          <p class="text-xs font-black uppercase tracking-widest text-slate-400 mb-1 pl-1">{{ stat.label }}</p>
-          <p class="text-2xl font-black text-slate-900 tracking-tight pl-1">{{ stat.value }}</p>
+          <p class="text-xs font-black uppercase tracking-widest text-slate-500 mb-1 pl-1">{{ stat.label }}</p>
+          <p class="text-2xl font-black text-ink tracking-tight pl-1">{{ stat.value }}</p>
         </div>
       </div>
 
       <!-- Module Records/Lists Container -->
       <div class="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-xl shadow-slate-200/40">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-          <h3 class="text-xl font-black text-slate-800 tracking-tight">Enterprise Record Registry</h3>
+          <h3 class="text-xl font-black text-ink tracking-tight">Enterprise Record Registry</h3>
           <div class="flex gap-2">
             <span class="text-xs font-bold bg-slate-100 text-slate-500 px-3 py-1.5 rounded-xl border border-slate-200/50">Dynamic Records ({{ records.length }})</span>
           </div>
@@ -45,7 +45,7 @@ import { Router } from '@angular/router';
         <div class="overflow-x-auto border border-slate-100 rounded-2xl bg-white/40">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50/50 text-slate-400 uppercase text-[10px] font-black tracking-widest border-b border-slate-100">
+              <tr class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-black tracking-widest border-b border-slate-100">
                 <th *ngFor="let h of headers" class="px-6 py-4">{{ h }}</th>
               </tr>
             </thead>
@@ -54,8 +54,8 @@ import { Router } from '@angular/router';
                 <td *ngFor="let key of keys" class="px-6 py-4 text-sm font-bold text-slate-700">
                   <span *ngIf="key === 'status'" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-black border"
                     [ngClass]="{
-                      'bg-emerald-50 text-emerald-700 border-emerald-100': rec[key] === 'Approved' || rec[key] === 'Exceeding' || rec[key] === 'Active',
-                      'bg-indigo-50 text-indigo-700 border-indigo-100': rec[key] === 'Pending' || rec[key] === 'Scheduled' || rec[key] === 'In Progress'
+                      'bg-success-tint text-success-ink border-success/20': rec[key] === 'Approved' || rec[key] === 'Exceeding' || rec[key] === 'Active',
+                      'bg-primary-tint text-primary-hover border-primary/20': rec[key] === 'Pending' || rec[key] === 'Scheduled' || rec[key] === 'In Progress'
                     }">
                     {{ rec[key] }}
                   </span>
@@ -159,7 +159,7 @@ export class ZohoFeatureComponent implements OnInit {
         icon: 'success',
         title: `${this.actionLabel} Initialized`,
         text: 'Action process initialized successfully.',
-        confirmButtonColor: '#5200cc'
+        confirmButtonColor: '#668477'
       });
     });
   }

@@ -13,21 +13,25 @@ class AuthController {
 
     async login(req, res) {
         try {
-            const { username, password } = req.body;
-            const result = await authService.login(username, password);
+            const { organisation_code, username, password } = req.body;
+            const result = await authService.login(organisation_code, username, password);
             
             // Log successful login
             await auditLogRepository.log({
                 user_id: result.user.id,
                 action: 'LOGIN_SUCCESS',
                 module: 'AUTH',
-                details: `User ${username} logged in`,
+                details: `User ${result.user.username} logged in`,
                 ip_address: req.ip
             });
 
             res.status(200).json({ success: true, ...result });
         } catch (error) {
-            res.status(401).json({ success: false, message: error.message });
+            if (error.code && error.status) {
+                return res.status(error.status).json({ success: false, code: error.code, message: error.message });
+            }
+            console.error('Login failed:', error.message);
+            res.status(500).json({ success: false, code: 'SERVER_ERROR', message: 'Something went wrong. Please try again.' });
         }
     }
 

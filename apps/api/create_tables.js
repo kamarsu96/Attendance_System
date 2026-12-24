@@ -12,6 +12,13 @@ const DB_NAME = process.env.DB_NAME || 'attendance_registration';
 
 // Columns added after the first release. Keep in sync with setup_db.sql.
 const COLUMNS = {
+    companies: {
+        workspace_code: 'VARCHAR(20) NULL UNIQUE'
+    },
+    users: {
+        failed_login_attempts: 'INT NOT NULL DEFAULT 0',
+        locked_until: 'DATETIME NULL'
+    },
     employees: {
         contractor_id: 'INT NULL',
         qualification: 'VARCHAR(255) DEFAULT NULL',
@@ -91,6 +98,16 @@ async function upgrade(connection) {
     if (logo.type !== 'longtext') {
         await connection.query('ALTER TABLE companies MODIFY COLUMN logo_url LONGTEXT');
         console.log('Changed companies.logo_url to LONGTEXT');
+    }
+
+    // Login accepts this code to pick the company, so give every company one
+    await connection.query(
+        `UPDATE companies SET workspace_code = CONCAT('ORG-', LPAD(id, GREATEST(3, LENGTH(id)), '0'))
+         WHERE workspace_code IS NULL`
+    );
+    const [companies] = await connection.query('SELECT name, workspace_code FROM companies ORDER BY id');
+    for (const company of companies) {
+        console.log(`Organisation code for ${company.name}: ${company.workspace_code}`);
     }
 }
 

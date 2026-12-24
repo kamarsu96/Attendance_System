@@ -13,6 +13,11 @@ class CompanyRepository extends BaseRepository {
         const results = await this.query(sql, [id]);
         return results[0];
     }
+
+    async findByWorkspaceCode(code) {
+        const results = await this.query('SELECT * FROM companies WHERE workspace_code = ?', [code]);
+        return results[0];
+    }
 }
 
 module.exports = new CompanyRepository();

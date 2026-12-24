@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
+import { authStorage } from '../../services/auth-storage';
 import { ApiService } from '../../services/api.service';
 import { FirebaseMessagingService } from '../../services/firebase-messaging.service';
 import { Router } from '@angular/router';
@@ -43,7 +44,7 @@ export class LayoutComponent implements OnInit {
   }
 
   loadUser() {
-    const userStr = localStorage.getItem('currentUser');
+    const userStr = authStorage.get('currentUser');
     if (userStr) {
       const parsed = JSON.parse(userStr);
       this.user = {
@@ -80,7 +81,7 @@ export class LayoutComponent implements OnInit {
       icon: 'info',
       title: 'Coming Soon',
       text: `The ${featureName} feature is currently under development.`,
-      confirmButtonColor: '#3b82f6'
+      confirmButtonColor: '#668477'
     });
   }
 }

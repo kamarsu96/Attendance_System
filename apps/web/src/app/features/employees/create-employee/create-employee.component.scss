@@ -4,14 +4,14 @@ section {
 
 .premium-input, .premium-select {
   @apply w-full bg-slate-50/50 border border-slate-200 rounded-2xl px-5 py-3.5 
-         transition-all duration-300 text-slate-900 font-bold outline-none shadow-sm;
+         transition-all duration-300 text-ink font-bold outline-none shadow-sm;
   
   &:hover {
-    @apply border-indigo-300 bg-white shadow-md;
+    @apply border-primary/30 bg-white shadow-md;
   }
 
   &:focus {
-    @apply border-indigo-500 bg-white ring-4 ring-indigo-500/10 shadow-lg;
+    @apply border-primary bg-white ring-4 ring-primary/10 shadow-lg;
   }
 }
 
@@ -25,14 +25,14 @@ section {
 
 /* Specific styling for Job section purple theme */
 #job .premium-input, #job .premium-select {
-  &:hover { @apply border-purple-300; }
-  &:focus { @apply border-purple-500 ring-purple-500/10; }
+  &:hover { @apply border-primary/30; }
+  &:focus { @apply border-primary ring-primary/10; }
 }
 
 /* Specific styling for Payroll section green theme */
 #payroll .premium-input, #payroll .premium-select {
-  &:hover { @apply border-emerald-300; }
-  &:focus { @apply border-emerald-500 ring-emerald-500/10; }
+  &:hover { @apply border-success/30; }
+  &:focus { @apply border-success ring-success/10; }
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {

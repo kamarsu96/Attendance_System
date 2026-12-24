@@ -9,9 +9,12 @@ class ApiService {
     defaultValue: 'http://localhost:5000/api',
   );
 
+  /// Token of a login without "Remember me", kept only until the app closes.
+  static String? sessionToken;
+
   Future<Map<String, String>> _getHeaders() async {
     final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('auth_token');
+    final token = sessionToken ?? prefs.getString('auth_token');
     return {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',

@@ -8,8 +8,6 @@ class PayslipsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Payslips'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
       ),
       body: const Center(
         child: Text('Payslips functionality coming soon.'),

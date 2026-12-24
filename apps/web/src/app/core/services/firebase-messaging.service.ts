@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { AngularFireMessaging } from '@angular/fire/compat/messaging';
 import { BehaviorSubject, take } from 'rxjs';
 import { ApiService } from './api.service';
+import { authStorage } from './auth-storage';
 import Swal from 'sweetalert2';
 
 @Injectable({
@@ -49,7 +50,7 @@ export class FirebaseMessagingService {
           const body = payload.notification.body || '';
           
           Swal.fire({
-            title: `<span class="text-indigo-600 font-black">${title}</span>`,
+            title: `<span class="text-primary-hover font-black">${title}</span>`,
             text: body,
             icon: 'info',
             toast: true,
@@ -71,7 +72,7 @@ export class FirebaseMessagingService {
    * Save the FCM token to the backend for push targeting
    */
   private saveTokenToBackend(token: string) {
-    const currentUser = localStorage.getItem('currentUser');
+    const currentUser = authStorage.get('currentUser');
     if (currentUser) {
       this.apiService.post('/users/fcm-token', { token }).subscribe({
         next: () => console.log('Successfully synced FCM token with organization backend.'),

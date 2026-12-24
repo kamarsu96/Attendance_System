@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { authStorage } from './auth-storage';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -16,7 +17,7 @@ export class ApiService {
   constructor(private http: HttpClient) { }
 
   private getHeaders(isFormData: boolean = false): HttpHeaders {
-    const token = localStorage.getItem('auth_token');
+    const token = authStorage.get('auth_token');
     const headers: any = {
       'Authorization': token ? `Bearer ${token}` : ''
     };

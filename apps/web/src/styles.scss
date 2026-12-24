@@ -2,8 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colours from tailwind.config.js, for component styles */
+:root {
+    --wk-primary: theme('colors.primary.DEFAULT');
+    --wk-primary-hover: theme('colors.primary.hover');
+    --wk-primary-tint: theme('colors.primary.tint');
+    --wk-navy: theme('colors.navy');
+    --wk-canvas: theme('colors.canvas');
+    --wk-surface: theme('colors.white');
+    --wk-subtle: theme('colors.slate.50');
+    --wk-text: theme('colors.ink');
+    --wk-text-secondary: theme('colors.slate.500');
+    --wk-border: theme('colors.slate.200');
+    --wk-border-strong: theme('colors.slate.300');
+    --wk-success: theme('colors.success.DEFAULT');
+    --wk-success-tint: theme('colors.success.tint');
+    --wk-danger: theme('colors.danger.DEFAULT');
+    --wk-danger-tint: theme('colors.danger.tint');
+    --wk-on-danger-tint: theme('colors.danger.ink');
+    --wk-on-success: #282828;
+    accent-color: var(--wk-primary);
+}
+
+/* Pop-ups that do not set their own button colour */
+.swal2-popup .swal2-styled.swal2-confirm {
+    background-color: var(--wk-primary);
+}
+
+html,
 body {
-    @apply font-display text-slate-900 bg-[#F8FAFC];
+    @apply font-sans text-ink bg-canvas;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+}
+
+.swal2-popup {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    border-radius: 1rem !important;
+}
+
+.swal2-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 1.25rem !important;
+    color: var(--wk-text) !important;
 }
 
 @keyframes fade-in {

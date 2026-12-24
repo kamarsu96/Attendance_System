@@ -12,10 +12,47 @@ class UserRepository extends BaseRepository {
         return rows[0];
     }
 
-    async findByUsername(username) {
-        const sql = 'SELECT u.*, r.role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.username = ?';
-        const results = await this.query(sql, [username]);
-        return results[0];
+    _loginBaseQuery() {
+        return `SELECT u.*, r.role_name, COALESCE(e.company_id, 1) AS company_id, c.status AS company_status,
+                       COALESCE(u.locked_until > NOW(), 0) AS is_locked
+                FROM users u
+                JOIN roles r ON u.role_id = r.id
+                LEFT JOIN employees e ON u.employee_id = e.id
+                LEFT JOIN companies c ON c.id = COALESCE(e.company_id, 1)`;
+    }
+
+    // Finds a user by username, or by their employee email. companyId is optional.
+    // Users without an employee record (such as the first admin) belong to company 1.
+    async findForLogin(login, companyId = null) {
+        const sql = `${this._loginBaseQuery()}
+                     WHERE (u.username = ? OR e.email = ?) AND (? IS NULL OR COALESCE(e.company_id, 1) = ?)
+                     ORDER BY u.username = ? DESC
+                     LIMIT 1`;
+        const rows = await this.query(sql, [login, login, companyId, companyId, login]);
+        return rows[0];
+    }
+
+    async findDefaultForLogin(companyId = null) {
+        const sql = `${this._loginBaseQuery()}
+                     WHERE COALESCE(u.status, 'active') != 'inactive' AND (? IS NULL OR COALESCE(e.company_id, 1) = ?)
+                     ORDER BY u.id ASC
+                     LIMIT 1`;
+        const rows = await this.query(sql, [companyId, companyId]);
+        return rows[0];
+    }
+
+    // MySQL applies these left to right, so locked_until sees the new attempt count
+    async recordFailedLogin(id, maxAttempts, lockMinutes) {
+        const sql = `UPDATE users SET
+                        failed_login_attempts = IF(locked_until <= NOW(), 1, failed_login_attempts + 1),
+                        locked_until = IF(failed_login_attempts >= ?, NOW() + INTERVAL ? MINUTE, NULL)
+                     WHERE id = ?`;
+        return await this.execute(sql, [maxAttempts, lockMinutes, id]);
+    }
+
+    async recordSuccessfulLogin(id) {
+        const sql = 'UPDATE users SET failed_login_attempts = 0, locked_until = NULL, last_login = NOW() WHERE id = ?';
+        return await this.execute(sql, [id]);
     }
 
     async create(userData) {

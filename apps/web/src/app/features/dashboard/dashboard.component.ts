@@ -54,7 +54,7 @@ export class DashboardComponent implements OnInit {
             ];
           }
           
-          const colors = ['bg-indigo-600', 'bg-blue-500', 'bg-amber-500', 'bg-emerald-500', 'bg-rose-500'];
+          const colors = ['bg-primary', 'bg-info', 'bg-brand-teal', 'bg-brand-navy', 'bg-brand-sky'];
           this.departmentCounts = this.departmentCounts.map((d, i) => ({
             ...d,
             color: colors[i % colors.length]

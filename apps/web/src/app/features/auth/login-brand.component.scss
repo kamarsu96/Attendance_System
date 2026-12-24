@@ -1,0 +1,32 @@
+/* Left panel of the login page. Colours are set in styles.scss. */
+:host { position: sticky; top: 0; height: 100vh; min-height: 640px; padding: 72px 72px 48px; display: flex; flex-direction: column; background: var(--wk-primary-tint); }
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo-icon { width: 44px; height: 44px; }
+.logo-name { font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--wk-navy); }
+.logo-tagline { font-size: 14px; font-weight: 500; color: var(--wk-primary-hover); }
+.pitch { margin: auto 0; padding: 24px 0; }
+.headline { max-width: 520px; font-size: 44px; font-weight: 600; line-height: 1.14; letter-spacing: -.01em; color: var(--wk-navy); }
+.lead { max-width: 500px; margin-top: 24px; font-size: 18px; line-height: 1.5; color: var(--wk-text-secondary); }
+.closing { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--wk-navy); }
+
+.network { flex: 0 1 300px; min-height: 0; width: 100%; max-width: 576px; }
+.network-small, .dots { display: none; }
+.sage { fill: var(--wk-primary); }
+.navy { fill: var(--wk-navy); }
+.links { stroke: var(--wk-primary); stroke-opacity: .42; stroke-width: 1.5; }
+text { font-weight: 600; font-size: 9.8px; text-anchor: middle; fill: var(--wk-navy); }
+.pills rect { fill: var(--wk-surface); stroke: var(--wk-border-strong); stroke-width: .75; }
+
+@media (max-width: 1199px) {
+  :host { padding: 64px 48px; }
+  .headline { font-size: 32px; }
+  .lead { font-size: 16px; }
+  .pills { display: none; }
+  .dots { display: inline; }
+}
+
+@media (max-width: 767px) {
+  :host { position: relative; height: 180px; min-height: 0; padding: 40px 24px; }
+  .pitch, .network, .closing { display: none; }
+  .network-small { display: block; position: absolute; top: 26px; right: 8px; width: clamp(56px, 100vw - 262px, 128px); }
+}

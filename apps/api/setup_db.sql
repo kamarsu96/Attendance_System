@@ -11,6 +11,7 @@ USE attendance_registration;
 CREATE TABLE IF NOT EXISTS companies (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
+    workspace_code VARCHAR(20) NULL UNIQUE, -- Optional organisation code for login
     registration_number VARCHAR(100) UNIQUE,
     address TEXT,
     contact_email VARCHAR(100),
@@ -415,6 +416,8 @@ CREATE TABLE IF NOT EXISTS users (
     status ENUM('active', 'inactive') DEFAULT 'active',
     last_login TIMESTAMP NULL,
     must_change_password BOOLEAN DEFAULT TRUE,
+    failed_login_attempts INT NOT NULL DEFAULT 0,
+    locked_until DATETIME NULL, -- Set after too many wrong passwords
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );

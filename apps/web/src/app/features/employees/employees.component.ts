@@ -183,12 +183,12 @@ export class EmployeesComponent implements OnInit {
       : emp.id;
 
     Swal.fire({
-      title: '<div class="text-2xl font-black text-slate-800 tracking-tight">Delete User</div>',
+      title: '<div class="text-2xl font-black text-ink tracking-tight">Delete User</div>',
       text: `Are you sure you want to delete ${emp.name}? This action is irreversible.`,
       icon: 'warning',
       customClass: {
         popup: 'rounded-3xl p-6 border border-slate-100 shadow-2xl bg-white/95 backdrop-blur-md',
-        confirmButton: 'px-6 py-3 bg-red-600 text-white font-bold rounded-2xl shadow-lg shadow-red-500/30 hover:scale-[1.02] transition-all text-sm border-0',
+        confirmButton: 'px-6 py-3 bg-danger text-white font-bold rounded-2xl shadow-lg shadow-danger/30 hover:scale-[1.02] transition-all text-sm border-0',
         cancelButton: 'px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all text-sm ml-3 border-0'
       },
       buttonsStyling: false,
@@ -242,21 +242,21 @@ export class EmployeesComponent implements OnInit {
         const structure = res.data || { basic_salary: 0, overtime_rate_per_hour: 0, salary_type: 'monthly', currency: 'INR' };
         
         await Swal.fire({
-          title: `<div class="text-2xl font-black text-slate-800 tracking-tight">Salary Setup: ${emp.name}</div>`,
+          title: `<div class="text-2xl font-black text-ink tracking-tight">Salary Setup: ${emp.name}</div>`,
           html: `
             <div class="text-left space-y-5 py-4">
               <div>
-                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Payment Basis</label>
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block">Payment Basis</label>
                 <div class="grid grid-cols-3 gap-2">
-                  <button type="button" id="basis-monthly" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'monthly' ? 'border-indigo-600 bg-indigo-50 text-indigo-600' : 'border-slate-100 text-slate-400 hover:border-slate-200'}">
+                  <button type="button" id="basis-monthly" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'monthly' ? 'border-primary bg-primary-tint text-primary-hover' : 'border-slate-100 text-slate-500 hover:border-slate-200'}">
                     <span class="material-symbols-outlined">calendar_month</span>
                     Monthly
                   </button>
-                  <button type="button" id="basis-daily" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'daily' ? 'border-indigo-600 bg-indigo-50 text-indigo-600' : 'border-slate-100 text-slate-400 hover:border-slate-200'}">
+                  <button type="button" id="basis-daily" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'daily' ? 'border-primary bg-primary-tint text-primary-hover' : 'border-slate-100 text-slate-500 hover:border-slate-200'}">
                     <span class="material-symbols-outlined">today</span>
                     Daily
                   </button>
-                  <button type="button" id="basis-hourly" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'hourly' ? 'border-indigo-600 bg-indigo-50 text-indigo-600' : 'border-slate-100 text-slate-400 hover:border-slate-200'}">
+                  <button type="button" id="basis-hourly" class="basis-btn p-3 rounded-xl border-2 text-xs font-black transition-all flex flex-col items-center gap-1 ${structure.salary_type === 'hourly' ? 'border-primary bg-primary-tint text-primary-hover' : 'border-slate-100 text-slate-500 hover:border-slate-200'}">
                     <span class="material-symbols-outlined">schedule</span>
                     Hourly
                   </button>
@@ -266,26 +266,26 @@ export class EmployeesComponent implements OnInit {
 
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label id="salary-label" class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">
+                  <label id="salary-label" class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block">
                     ${structure.salary_type === 'monthly' ? 'Monthly Salary' : structure.salary_type === 'daily' ? 'Daily Wage' : 'Hourly Rate'}
                   </label>
                   <div class="relative">
-                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">₹</span>
-                    <input id="swal-basic" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-4 py-3.5 text-sm font-black outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all" value="${structure.basic_salary}">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-500">₹</span>
+                    <input id="swal-basic" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-4 py-3.5 text-sm font-black outline-none focus:ring-4 focus:ring-primary/10 transition-all" value="${structure.basic_salary}">
                   </div>
                 </div>
                 <div>
-                  <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Overtime Rate (hr)</label>
+                  <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block">Overtime Rate (hr)</label>
                   <div class="relative">
-                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">₹</span>
-                    <input id="swal-ot" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-4 py-3.5 text-sm font-black outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all" value="${structure.overtime_rate_per_hour}">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-500">₹</span>
+                    <input id="swal-ot" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-4 py-3.5 text-sm font-black outline-none focus:ring-4 focus:ring-primary/10 transition-all" value="${structure.overtime_rate_per_hour}">
                   </div>
                 </div>
               </div>
 
               <div>
-                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Currency</label>
-                <select id="swal-currency" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block">Currency</label>
+                <select id="swal-currency" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold outline-none focus:ring-4 focus:ring-primary/10 transition-all">
                   <option value="INR" ${structure.currency === 'INR' ? 'selected' : ''}>Indian Rupee (INR)</option>
                   <option value="USD" ${structure.currency === 'USD' ? 'selected' : ''}>US Dollar (USD)</option>
                 </select>
@@ -295,7 +295,7 @@ export class EmployeesComponent implements OnInit {
           showCancelButton: true,
           confirmButtonText: 'Save Configuration',
           customClass: {
-            confirmButton: 'bg-indigo-600 text-white px-8 py-3.5 rounded-2xl font-black shadow-lg shadow-indigo-500/30 w-full mb-2',
+            confirmButton: 'bg-primary text-white px-8 py-3.5 rounded-2xl font-black shadow-lg shadow-primary/30 w-full mb-2',
             cancelButton: 'bg-slate-100 text-slate-500 px-6 py-3.5 rounded-2xl font-bold w-full'
           },
           buttonsStyling: false,
@@ -307,13 +307,13 @@ export class EmployeesComponent implements OnInit {
                 btns.forEach(x => {
                   const el = document.getElementById(`basis-${x}`);
                   if (el) {
-                    el.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-600');
-                    el.classList.add('border-slate-100', 'text-slate-400');
+                    el.classList.remove('border-primary', 'bg-primary-tint', 'text-primary-hover');
+                    el.classList.add('border-slate-100', 'text-slate-500');
                   }
                 });
                 const active = document.getElementById(`basis-${b}`);
-                active?.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-600');
-                active?.classList.remove('border-slate-100', 'text-slate-400');
+                active?.classList.add('border-primary', 'bg-primary-tint', 'text-primary-hover');
+                active?.classList.remove('border-slate-100', 'text-slate-500');
                 
                 // Update hidden input
                 (document.getElementById('swal-type') as HTMLInputElement).value = b;

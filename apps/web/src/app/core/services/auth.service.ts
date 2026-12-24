@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, map } from 'rxjs';
 import { ApiService } from './api.service';
+import { authStorage } from './auth-storage';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class AuthService {
   public currentUser: Observable<any>;
 
   constructor(private apiService: ApiService) {
-    this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('currentUser') || 'null'));
+    this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(authStorage.get('currentUser') || 'null'));
     this.currentUser = this.currentUserSubject.asObservable();
   }
 
@@ -18,12 +19,11 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
-  login(username: string, password: string): Observable<any> {
-    return this.apiService.post('/auth/login', { username, password })
+  login(organisationCode: string, username: string, password: string, remember: boolean): Observable<any> {
+    return this.apiService.post('/auth/login', { organisation_code: organisationCode, username, password })
       .pipe(map(response => {
         if (response && response.token) {
-          localStorage.setItem('auth_token', response.token);
-          localStorage.setItem('currentUser', JSON.stringify(response.user));
+          authStorage.save(response.token, response.user, remember);
           this.currentUserSubject.next(response.user);
         }
         return response;
@@ -31,12 +31,11 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('currentUser');
+    authStorage.clear();
     this.currentUserSubject.next(null);
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('auth_token');
+    return !!authStorage.get('auth_token');
   }
 }

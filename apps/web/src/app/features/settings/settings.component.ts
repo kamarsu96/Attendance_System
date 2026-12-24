@@ -164,7 +164,7 @@ export class SettingsComponent implements OnInit {
       input: 'text',
       inputPlaceholder: 'Enter department name...',
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       inputValidator: (value) => !value ? 'Name is required!' : null
     });
 
@@ -186,8 +186,8 @@ export class SettingsComponent implements OnInit {
       text: "You won't be able to revert this!",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
+      confirmButtonColor: '#DC4545',
+      cancelButtonColor: '#64748B',
       confirmButtonText: 'Yes, delete it!'
     });
 
@@ -209,7 +209,7 @@ export class SettingsComponent implements OnInit {
       input: 'text',
       inputPlaceholder: 'Enter designation name...',
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       inputValidator: (value) => !value ? 'Name is required!' : null
     });
 
@@ -231,8 +231,8 @@ export class SettingsComponent implements OnInit {
       text: "You won't be able to revert this!",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
+      confirmButtonColor: '#DC4545',
+      cancelButtonColor: '#64748B',
       confirmButtonText: 'Yes, delete it!'
     });
 
@@ -265,7 +265,7 @@ export class SettingsComponent implements OnInit {
         '<input id="branch-r" type="number" class="swal2-input" placeholder="Radius (meters)">',
       focusConfirm: false,
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       preConfirm: () => {
         return [
           (document.getElementById('branch-n') as HTMLInputElement).value,
@@ -298,7 +298,7 @@ export class SettingsComponent implements OnInit {
       title: 'Are you sure?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33'
+      confirmButtonColor: '#DC4545'
     });
 
     if (result.isConfirmed) {
@@ -329,7 +329,7 @@ export class SettingsComponent implements OnInit {
         '<input id="swal-input2" type="number" class="swal2-input" placeholder="Total Allowed Days">',
       focusConfirm: false,
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       preConfirm: () => {
         return [
           (document.getElementById('swal-input1') as HTMLInputElement).value,
@@ -356,7 +356,7 @@ export class SettingsComponent implements OnInit {
       text: "This will remove the leave type.",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33'
+      confirmButtonColor: '#DC4545'
     });
 
     if (result.isConfirmed) {
@@ -388,7 +388,7 @@ export class SettingsComponent implements OnInit {
       input: 'text',
       inputPlaceholder: 'Enter role name...',
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       inputValidator: (value) => !value ? 'Role name is required!' : null
     });
 
@@ -409,7 +409,7 @@ export class SettingsComponent implements OnInit {
       title: 'Are you sure?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33'
+      confirmButtonColor: '#DC4545'
     });
 
     if (result.isConfirmed) {
@@ -443,7 +443,7 @@ export class SettingsComponent implements OnInit {
         '</select>',
       focusConfirm: false,
       showCancelButton: true,
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#668477',
       preConfirm: () => {
         return [
           (document.getElementById('swal-u1') as HTMLInputElement).value,
@@ -470,7 +470,7 @@ export class SettingsComponent implements OnInit {
       title: 'Are you sure?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33'
+      confirmButtonColor: '#DC4545'
     });
 
     if (result.isConfirmed) {

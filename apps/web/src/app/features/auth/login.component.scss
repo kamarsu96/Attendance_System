@@ -1,1 +1,61 @@
-/* Login styles */
+/* Sizes follow the WORKORA Login Experience design. Colours are set in styles.scss. */
+.page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; background: var(--wk-canvas); color: var(--wk-text); }
+
+.content { display: flex; flex-direction: column; align-items: center; padding: 32px 24px; }
+.phone-only { display: none; }
+.card { width: 100%; max-width: 448px; margin: auto; padding: 44px; background: var(--wk-surface); border: 1px solid var(--wk-border-strong); border-radius: 20px; }
+h1 { font-size: 32px; font-weight: 600; line-height: 1.2; color: var(--wk-navy); }
+.subtitle { margin-top: 8px; font-size: 15px; color: var(--wk-text-secondary); }
+.field, .banner { margin-top: 16px; }
+.subtitle.wide-only + .phone-only + .field { margin-top: 28px; }
+label { font-size: 14px; font-weight: 600; color: var(--wk-navy); }
+
+.field input { width: 100%; height: 48px; margin-top: 8px; padding: 0 14px; background: var(--wk-surface); border: 1px solid var(--wk-border-strong); border-radius: 10px; font-size: 16px; }
+.field input::placeholder { color: var(--wk-text-secondary); }
+.field input:focus { outline: 0; border-color: var(--wk-primary); box-shadow: 0 0 0 1px var(--wk-primary); }
+.field input[aria-invalid=true] { border-color: var(--wk-danger); box-shadow: none; }
+.field input[aria-invalid=true]:focus { box-shadow: 0 0 0 1px var(--wk-danger); }
+.field input:disabled { background: var(--wk-subtle); border-color: var(--wk-border); color: var(--wk-text-secondary); }
+.password { position: relative; }
+.password input { padding-right: 52px; }
+.password button { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 40px; padding: 10px 12px; border-radius: 8px; }
+.password svg { fill: none; stroke: var(--wk-text-secondary); stroke-width: 1.8; stroke-linecap: round; }
+
+.badge { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--wk-navy); color: #fff; font-size: 12px; font-weight: 700; }
+.error:not(:empty) { margin-top: 6px; }
+.error { display: flex; gap: 8px; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--wk-on-danger-tint); }
+.error .badge { width: 16px; height: 16px; font-size: 10px; background: var(--wk-danger); }
+.banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; font-size: 14px; line-height: 1.45; background: var(--wk-primary-tint); }
+.danger { background: var(--wk-danger-tint); }
+.danger .badge { background: var(--wk-danger); }
+.banner.success { background: var(--wk-success-tint); }
+.success .badge { background: var(--wk-success); color: var(--wk-on-success); }
+
+.options { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.remember { display: flex; align-items: center; gap: 10px; font-weight: 400; cursor: pointer; }
+.remember input { width: 18px; height: 18px; accent-color: var(--wk-primary); }
+.link { padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--wk-primary-hover); }
+.link:hover { text-decoration: underline; }
+.help { display: block; margin: 12px auto 0; }
+
+.button { width: 100%; height: 52px; margin-top: 20px; border-radius: 10px; background: var(--wk-primary); color: #fff; font-size: 16px; font-weight: 600; }
+.button:hover, .button.loading { background: var(--wk-primary-hover); }
+.button.success { background: var(--wk-success); color: var(--wk-on-success); }
+.button.outline { margin-top: 14px; background: var(--wk-surface); border: 1px solid var(--wk-border-strong); color: var(--wk-navy); }
+button:focus-visible { outline: 2px solid var(--wk-primary-hover); outline-offset: 2px; }
+
+footer { text-align: center; font-size: 13px; color: var(--wk-text-secondary); }
+
+@media (max-width: 1199px) {
+  .page { grid-template-columns: 2fr 3fr; }
+}
+
+@media (max-width: 767px) {
+  .page { display: flex; flex-direction: column; }
+  .wide-only { display: none; }
+  .phone-only { display: inline-block; }
+  .content { flex: 1; padding: 0; }
+  .card { max-width: 520px; margin: 0 auto; padding: 24px 24px 32px; background: none; border: 0; }
+  h1 { font-size: 26px; }
+  footer { width: 100%; margin-top: auto; padding: 14px 24px 24px; background: var(--wk-surface); border-top: 1px solid var(--wk-border-strong); font-size: 12px; }
+}
